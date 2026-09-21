@@ -380,8 +380,11 @@
     },
     "details": {
       "title": "Contact channels",
+      "emailLabel": "Email",
       "email": "contacto.negocios@optimmkt.com",
+      "phoneLabel": "Call us",
       "phone": "+52 81 2446 7284",
+      "whatsappLabel": "WhatsApp",
       "whatsapp": "+52 81 2120 8500",
       "address": "Los Soles 133, Zona Loma Larga Oriente, 66266 San Pedro Garza García, N.L.",
       "mapLabel": "Open reference location"
@@ -389,7 +392,7 @@
     "socials": [
       {
         "label": "LinkedIn",
-        "href": "https://linkedin.com/company/optim"
+        "href": "https://www.linkedin.com/company/optim-mkt"
       },
       {
         "label": "WhatsApp",
