@@ -9,7 +9,7 @@ import {
 } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
 import { FiGlobe, FiCalendar } from "react-icons/fi";
-import Logo from "@/assets/images/logo.webp";
+import Logo from "@/assets/images/optim.png";
 import { Image } from "astro:assets";
 
 interface Props {
@@ -52,26 +52,24 @@ const alternatePath = switchLocalePath(currentPath, alternateLocale);
 
       {/* Desktop Navigation */}
       <nav class="hidden items-center gap-6 lg:flex">
-        {
-          navigationSlugs.map((slug, index) => {
-            const href = localizePath(locale, slug);
-            const isActive =
-              normalizedCurrentPath === href ||
-              (slug === "" && normalizedCurrentPath === localizePath(locale));
+        {navigationSlugs.map((slug, index) => {
+          const href = localizePath(locale, slug);
+          const isActive =
+            normalizedCurrentPath === href ||
+            (slug === "" && normalizedCurrentPath === localizePath(locale));
 
-            return (
-              <a
-                href={href}
-                class:list={[
-                  "text-sm font-medium transition-colors duration-300",
-                  isActive ? "text-strategic" : "text-muted hover:text-ink",
-                ]}
-              >
-                {labels[index]}
-              </a>
-            );
-          })
-        }
+          return (
+            <a
+              href={href}
+              class:list={[
+                "text-sm font-medium transition-colors duration-300",
+                isActive ? "text-strategic" : "text-muted hover:text-ink",
+              ]}
+            >
+              {labels[index]}
+            </a>
+          );
+        })}
       </nav>
 
       {/* Desktop Right Actions & Mobile Toggle */}
@@ -85,17 +83,21 @@ const alternatePath = switchLocalePath(currentPath, alternateLocale);
         <Button
           variant="simple"
           href={alternatePath}
-          aria-label={locale === "es"
-            ? "Switch to English"
-            : "Cambiar a español"}
+          aria-label={
+            locale === "es" ? "Switch to English" : "Cambiar a español"
+          }
         >
-          <span class="shrink-0 text-lg"><FiGlobe /></span>
+          <span class="shrink-0 text-lg">
+            <FiGlobe />
+          </span>
           {alternateLocale.toUpperCase()}
         </Button>
 
         <div class="hidden lg:block">
           <Button variant="primary" href={localizePath(locale, "contact")}>
-            <span class="shrink-0 text-lg"><FiCalendar /></span>
+            <span class="shrink-0 text-lg">
+              <FiCalendar />
+            </span>
             {dictionary.navigation.cta}
           </Button>
         </div>
@@ -107,12 +109,8 @@ const alternatePath = switchLocalePath(currentPath, alternateLocale);
           aria-label="Abrir menú"
           aria-expanded="false"
         >
-          <span
-            class="h-0.5 w-4 rounded-full bg-current transition-transform duration-300 origin-center"
-          ></span>
-          <span
-            class="h-0.5 w-4 rounded-full bg-current transition-transform duration-300 origin-center"
-          ></span>
+          <span class="h-0.5 w-4 rounded-full bg-current transition-transform duration-300 origin-center"></span>
+          <span class="h-0.5 w-4 rounded-full bg-current transition-transform duration-300 origin-center"></span>
         </button>
       </div>
     </div>
@@ -124,37 +122,32 @@ const alternatePath = switchLocalePath(currentPath, alternateLocale);
     class="fixed inset-0 top-0 left-0 z-40 flex h-dvh w-full flex-col bg-canvas px-6 pt-24 pb-8 transition-transform duration-500 ease-fluid lg:hidden translate-x-full"
     aria-hidden="true"
   >
-    <nav
-      class="flex flex-col gap-6 text-2xl font-semibold tracking-tight text-ink mt-8"
-    >
-      {
-        navigationSlugs.map((slug, index) => {
-          const href = localizePath(locale, slug);
-          const isActive =
-            normalizedCurrentPath === href ||
-            (slug === "" && normalizedCurrentPath === localizePath(locale));
+    <nav class="flex flex-col gap-6 text-2xl font-semibold tracking-tight text-ink mt-8">
+      {navigationSlugs.map((slug, index) => {
+        const href = localizePath(locale, slug);
+        const isActive =
+          normalizedCurrentPath === href ||
+          (slug === "" && normalizedCurrentPath === localizePath(locale));
 
-          return (
-            <a
-              href={href}
-              class:list={[
-                "transition-colors duration-300 mobile-nav-link",
-                isActive ? "text-strategic" : "text-muted hover:text-ink",
-              ]}
-            >
-              {labels[index]}
-            </a>
-          );
-        })
-      }
+        return (
+          <a
+            href={href}
+            class:list={[
+              "transition-colors duration-300 mobile-nav-link",
+              isActive ? "text-strategic" : "text-muted hover:text-ink",
+            ]}
+          >
+            {labels[index]}
+          </a>
+        );
+      })}
     </nav>
 
     <div class="mt-auto flex flex-col gap-6 border-t border-line pt-8">
       <div class="flex items-center justify-between">
-        <span
-          class="text-xs font-semibold uppercase tracking-[0.2em] text-muted"
-          >Tema</span
-        >
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+          Tema
+        </span>
         <ThemeToggle />
       </div>
       <Button
@@ -162,7 +155,9 @@ const alternatePath = switchLocalePath(currentPath, alternateLocale);
         href={localizePath(locale, "contact")}
         className="w-full py-4 px-6 text-sm flex mobile-nav-link"
       >
-        <span class="shrink-0 text-lg"><FiCalendar /></span>
+        <span class="shrink-0 text-lg">
+          <FiCalendar />
+        </span>
         {dictionary.navigation.cta}
       </Button>
     </div>

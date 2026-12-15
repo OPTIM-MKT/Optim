@@ -43,7 +43,7 @@ const currentPathWithoutLocale = Astro.url.pathname.startsWith("/en/")
   : Astro.url.pathname === "/en"
     ? ""
     : Astro.url.pathname.slice(1);
-const seoImage = new URL("/images/logo.webp", Astro.url).href;
+const seoImage = new URL("/images/optim.png", Astro.url).href;
 ---
 
 <!doctype html>
@@ -117,16 +117,14 @@ const seoImage = new URL("/images/logo.webp", Astro.url).href;
     <title>{seoTitle}</title>
   </head>
   <body>
-    {
-      !hideHeader && (
-        <Header
-          locale={locale}
-          dictionary={dictionary}
-          currentPath={Astro.url.pathname}
-          sticky={stickyHeader}
-        />
-      )
-    }
+    {!hideHeader && (
+      <Header
+        locale={locale}
+        dictionary={dictionary}
+        currentPath={Astro.url.pathname}
+        sticky={stickyHeader}
+      />
+    )}
     <main class="min-h-[calc(100vh-5rem)]">
       <slot />
     </main>

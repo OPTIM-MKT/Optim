@@ -1,7 +1,7 @@
 ---
 import { localizePath, navigationSlugs, type Locale } from "@/lib/site";
 import { Image } from "astro:assets";
-import Logo from "@/assets/images/logo.webp";
+import Logo from "@/assets/images/optim.png";
 
 interface Props {
   locale: Locale;
@@ -28,9 +28,7 @@ const socialIcons: Record<string, string> = {
 
 <footer class="border-t border-line bg-ink text-canvas">
   <div class="section-shell py-16">
-    <div
-      class="grid gap-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)_minmax(0,1fr)_minmax(0,0.8fr)]"
-    >
+    <div class="grid gap-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)_minmax(0,1fr)_minmax(0,0.8fr)]">
       <div class="space-y-5">
         <a href={localizePath(locale)} class="z-50 block">
           <Image
@@ -48,29 +46,23 @@ const socialIcons: Record<string, string> = {
       </div>
 
       <div>
-        <p
-          class="text-sm font-semibold uppercase tracking-[0.2em] text-canvas/50"
-        >
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-canvas/50">
           {dictionary.footer.navigationTitle}
         </p>
         <div class="mt-5 flex flex-col gap-3">
-          {
-            navigationSlugs.map((slug, index) => (
-              <a
-                href={localizePath(locale, slug)}
-                class="text-base text-canvas/78 transition-colors duration-300 hover:text-canvas"
-              >
-                {labels[index]}
-              </a>
-            ))
-          }
+          {navigationSlugs.map((slug, index) => (
+            <a
+              href={localizePath(locale, slug)}
+              class="text-base text-canvas/78 transition-colors duration-300 hover:text-canvas"
+            >
+              {labels[index]}
+            </a>
+          ))}
         </div>
       </div>
 
       <div>
-        <p
-          class="text-sm font-semibold uppercase tracking-[0.2em] text-canvas/50"
-        >
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-canvas/50">
           {dictionary.footer.contactTitle}
         </p>
         <div class="mt-5 flex flex-col gap-4">
@@ -80,14 +72,28 @@ const socialIcons: Record<string, string> = {
             class="group flex items-center gap-3 transition-opacity duration-200 hover:opacity-80"
           >
             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-canvas/15 bg-canvas/8 text-canvas/50 group-hover:text-canvas">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="16" x="2" y="4" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
             </span>
             <span class="flex flex-col">
-              <span class="text-[10px] font-semibold uppercase tracking-widest text-canvas/45">{dictionary.contactPage.details.emailLabel}</span>
-              <span class="text-sm text-canvas/78 group-hover:text-canvas">{dictionary.contactPage.details.email}</span>
+              <span class="text-[10px] font-semibold uppercase tracking-widest text-canvas/45">
+                {dictionary.contactPage.details.emailLabel}
+              </span>
+              <span class="text-sm text-canvas/78 group-hover:text-canvas">
+                {dictionary.contactPage.details.email}
+              </span>
             </span>
           </a>
 
@@ -97,41 +103,53 @@ const socialIcons: Record<string, string> = {
             class="group flex items-center gap-3 transition-opacity duration-200 hover:opacity-80"
           >
             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-canvas/15 bg-canvas/8 text-canvas/50 group-hover:text-canvas">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
             </span>
             <span class="flex flex-col">
-              <span class="text-[10px] font-semibold uppercase tracking-widest text-canvas/45">{dictionary.contactPage.details.phoneLabel}</span>
-              <span class="text-sm text-canvas/78 group-hover:text-canvas">{dictionary.contactPage.details.phone}</span>
+              <span class="text-[10px] font-semibold uppercase tracking-widest text-canvas/45">
+                {dictionary.contactPage.details.phoneLabel}
+              </span>
+              <span class="text-sm text-canvas/78 group-hover:text-canvas">
+                {dictionary.contactPage.details.phone}
+              </span>
             </span>
           </a>
         </div>
       </div>
 
       <div>
-        <p
-          class="text-sm font-semibold uppercase tracking-[0.2em] text-canvas/50"
-        >
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-canvas/50">
           {dictionary.footer.socialTitle}
         </p>
         <div class="mt-5 flex flex-col gap-4">
-          {
-            dictionary.contactPage.socials.map((social) => (
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                class="group flex items-center gap-3 transition-opacity duration-200 hover:opacity-80"
-              >
-                <span
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-canvas/15 bg-canvas/8 text-canvas/50 group-hover:text-canvas"
-                  set:html={socialIcons[social.label] ?? ""}
-                />
-                <span class="text-sm text-canvas/78 group-hover:text-canvas">{social.label}</span>
-              </a>
-            ))
-          }
+          {dictionary.contactPage.socials.map((social) => (
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noreferrer"
+              class="group flex items-center gap-3 transition-opacity duration-200 hover:opacity-80"
+            >
+              <span
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-canvas/15 bg-canvas/8 text-canvas/50 group-hover:text-canvas"
+                set:html={socialIcons[social.label] ?? ""}
+              />
+              <span class="text-sm text-canvas/78 group-hover:text-canvas">
+                {social.label}
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </div>

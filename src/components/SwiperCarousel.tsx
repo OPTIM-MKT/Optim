@@ -10,7 +10,7 @@ import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
 
-import logo from "@/assets/images/logo.webp";
+import logo from "@/assets/images/optim.png";
 
 export type HeroSlide = {
   id: string;
