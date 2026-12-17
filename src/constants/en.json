@@ -361,7 +361,25 @@
     },
     "team": {
       "title": "The crew",
-      "description": "People hire people. These are the ones steering your marketing."
+      "description": "People hire people. These are the ones steering your marketing.",
+      "partners": {
+        "title": "Strategic Partnerships",
+        "groups": [
+          {
+            "category": "Campaigns / Paid Media",
+            "items": [
+              "Agency with 15+ years of experience specialized in Meta Ads",
+              "Agency with 10+ years of experience specialized in Google Ads"
+            ]
+          },
+          {
+            "category": "Content",
+            "items": [
+              "Video editing agency with more than 5 editors."
+            ]
+          }
+        ]
+      }
     },
     "nor": {
       "title": "Meet Nor.",

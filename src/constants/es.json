@@ -361,7 +361,25 @@
     },
     "team": {
       "title": "La tripulación",
-      "description": "La gente contrata personas. Estas son las que llevan el rumbo de tu marketing."
+      "description": "La gente contrata personas. Estas son las que llevan el rumbo de tu marketing.",
+      "partners": {
+        "title": "Relaciones Estratégicas",
+        "groups": [
+          {
+            "category": "Campañas / Paid Media",
+            "items": [
+              "Agencia con 15+ años de experiencia especializada en Meta Ads",
+              "Agencia con 10+ años de experiencia especializada en Google Ads"
+            ]
+          },
+          {
+            "category": "Contenido",
+            "items": [
+              "Agencia de edición de vídeos con más de 5 editores."
+            ]
+          }
+        ]
+      }
     },
     "nor": {
       "title": "Conoce a Nor.",

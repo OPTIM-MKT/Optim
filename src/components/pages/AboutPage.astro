@@ -22,7 +22,7 @@ const isEs = locale === "es";
 const teamMembers: TeamMember[] = [
   {
     name: "César Lozano",
-    role: "CEO",
+    role: isEs ? "CEO/Fundador" : "CEO/Founder",
     email: "cesarlozano@optimmkt.com",
     socials: [
       {
@@ -31,26 +31,27 @@ const teamMembers: TeamMember[] = [
       },
     ],
   },
-  { name: "Marcelo Figueroa", role: "Project Manager" },
   {
-    name: "Sandra Sandoval",
-    role: isEs ? "Directora de Diseño" : "Design Director",
-  },
-  {
-    name: "Raúl Garza",
-    role: isEs ? "Director de Edición" : "Editing Director",
+    name: "Paola Colión",
+    role: isEs
+      ? "Líder de Diseño/Project Manager"
+      : "Design Lead/Project Manager",
   },
   {
     name: "Leonel Elizarraraz",
     role: isEs ? "Líder de Desarrollo Web" : "Web Development Lead",
   },
   {
-    name: "Carlos Urrutia",
-    role: isEs ? "Asesor Estratégico" : "Strategic Advisor",
+    name: "Camila Hernández",
+    role: isEs
+      ? "Líder de Producción Audiovisual y Creativo"
+      : "Audiovisual Production & Creative Lead",
   },
   {
-    name: "Faruk Dieck",
-    role: isEs ? "Director de Edición" : "Editing Director",
+    name: "Jorge Urrutia",
+    role: isEs
+      ? "Líder de Campañas y experto en Paid Media"
+      : "Campaigns Lead & Paid Media Expert",
   },
 ];
 ---
@@ -69,6 +70,7 @@ const teamMembers: TeamMember[] = [
     members={teamMembers}
     title={team.title}
     description={team.description}
+    partners={team.partners}
   />
   <PrinciplesSection dictionary={dictionary} />
 </Layout>
