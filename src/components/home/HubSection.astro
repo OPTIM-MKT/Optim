@@ -1,0 +1,71 @@
+---
+import { Button } from "@/components/ui/Button";
+import { localizePath, type Locale, type SiteDictionary } from "@/lib/site";
+
+interface Props {
+  dictionary: SiteDictionary;
+  locale: Locale;
+}
+
+const { dictionary, locale } = Astro.props;
+const { hub: t, specialties } = dictionary.home;
+
+const names = [...specialties.items, ...specialties.ally.items].map(
+  ({ name }) => name,
+);
+
+// Las especialidades se reparten en una elipse alrededor de Optim, empezando al norte.
+const nodes = names.map((name, index) => {
+  const angle = (index / names.length) * Math.PI * 2 - Math.PI / 2;
+  return {
+    name,
+    x: 50 + Math.cos(angle) * 37,
+    y: 50 + Math.sin(angle) * 44,
+  };
+});
+---
+
+<section class="on-ink glow-cover">
+  <div class="section-shell section-pad grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+    <div>
+      <h2 class="heading-lg max-w-[12ch]">{t.title}</h2>
+      <p class="lead mt-6 max-w-[38ch]">{t.description}</p>
+      <Button size="lg" className="mt-8" href={localizePath(locale, "contact")}>
+        {t.cta}
+      </Button>
+    </div>
+
+    <div class="relative mx-auto aspect-square w-full max-w-[38rem]">
+      <svg
+        viewBox="0 0 100 100"
+        class="absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      >
+        {nodes.map(({ x, y }) => (
+          <line
+            x1="50"
+            y1="50"
+            x2={x}
+            y2={y}
+            stroke="#6f86ff"
+            stroke-width="1"
+            vector-effect="non-scaling-stroke"
+          />
+        ))}
+      </svg>
+      <span class="absolute top-1/2 left-1/2 grid aspect-square w-[25%] -translate-1/2 place-items-center rounded-full bg-senal font-mono text-base text-white md:text-xl">
+        {t.center}
+      </span>
+      <ul>
+        {nodes.map(({ name, x, y }) => (
+          <li
+            class="chip absolute -translate-1/2 border border-white/80 bg-tinta whitespace-nowrap text-white max-sm:px-2.5 max-sm:py-1 max-sm:text-[0.6875rem]"
+            style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`}
+          >
+            {name}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

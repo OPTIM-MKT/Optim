@@ -1,0 +1,69 @@
+---
+import { Image } from "astro:assets";
+import wallsPeople from "@/assets/icons/one.webp";
+import clientTwo from "@/assets/icons/two.webp";
+import clientThree from "@/assets/icons/tre.webp";
+import punta from "@/assets/icons/punta.webp";
+import qrush from "@/assets/icons/qrush.webp";
+import starSignal from "@/assets/brand/star-signal.svg";
+import Nor from "@/components/brand/Nor.astro";
+import type { SiteDictionary } from "@/lib/site";
+
+interface Props {
+  dictionary: SiteDictionary;
+}
+
+const { dictionary } = Astro.props;
+const t = dictionary.home.direction;
+
+const clients = [
+  { src: wallsPeople, alt: "Walls & People" },
+  { src: punta, alt: "Punta del Huajuco" },
+  { src: qrush, alt: "QRUSH" },
+  { src: clientTwo, alt: "" },
+  { src: clientThree, alt: "" },
+];
+---
+
+<section class="on-light dot-grid bg-niebla">
+  <div class="section-shell section-pad">
+    <div class="grid items-center gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div>
+        <h2 class="heading-xl">
+          <span class="block">{t.title}</span>
+          <span class="block">{t.titleSecond}</span>
+        </h2>
+        <p class="mt-12">{t.clients}</p>
+        <ul class="mt-4 flex flex-wrap gap-3">
+          {clients.map((client) => (
+            <li class="grid size-16 place-items-center overflow-hidden rounded-full bg-white p-3 md:size-20">
+              <Image
+                src={client.src}
+                alt={client.alt}
+                width={160}
+                loading="lazy"
+                class="max-h-full w-full object-contain"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md">
+        <Nor pose="senala" alt={t.norAlt} class="w-full" />
+        <img
+          src={starSignal.src}
+          alt=""
+          class="absolute top-[4%] right-[2%] w-[15%]"
+          loading="lazy"
+        />
+        <img
+          src={starSignal.src}
+          alt=""
+          class="absolute top-[34%] left-0 w-[9%]"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,96 @@
+---
+import { Image } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+import { FiArrowUpRight } from "react-icons/fi";
+import Nor from "@/components/brand/Nor.astro";
+import ClosingSection from "@/components/home/ClosingSection.astro";
+import { Button } from "@/components/ui/Button";
+import ContentLayout from "@/layouts/ContentLayout.astro";
+import { getDictionary, type Locale } from "@/lib/site";
+
+interface Props {
+  empresa: CollectionEntry<"empresas">;
+  locale: Locale;
+}
+
+const { empresa, locale } = Astro.props;
+const { data } = empresa;
+const { Content } = await render(empresa);
+const dictionary = getDictionary(locale);
+const key = empresa.id.replaceAll("/", "-");
+---
+
+<ContentLayout
+  locale={locale}
+  title={data.name}
+  description={data.description || data.industry}
+>
+  <section class="on-ink glow-cover">
+    <div class="section-shell grid items-center gap-10 py-12 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-20">
+      <div class="media-frame mx-auto aspect-4/5 w-full max-w-md">
+        <Image
+          src={data.featuredImage}
+          alt={data.name}
+          width={900}
+          loading="eager"
+          class="h-full w-full object-cover"
+          transition:name={`hero-image-${key}`}
+        />
+      </div>
+
+      <div>
+        <p class="chip border border-white/70 text-white">{data.industry}</p>
+        <h1 class="heading-xl mt-6" transition:name={`title-${key}`}>
+          {data.name}
+        </h1>
+        <p class="lead mt-6 max-w-[48ch] text-ink/85">{data.description}</p>
+        {data.links && (
+          <div class="mt-8 flex flex-wrap gap-3">
+            {data.links.map((link) => (
+              <Button
+                size="lg"
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <FiArrowUpRight slot="icon" />
+                {link.label}
+              </Button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {data.results && (
+    <section class="on-light bg-hielo">
+      <div class="section-shell grid items-center gap-8 py-14 md:grid-cols-[minmax(0,1fr)_auto] md:gap-16">
+        <p class="max-w-[26ch] font-display text-3xl leading-tight font-bold tracking-tight text-ink md:text-5xl">
+          {data.results}
+        </p>
+        <Nor pose="celebra" class="w-44 md:w-60" />
+      </div>
+    </section>
+  )}
+
+  <section class="bg-canvas">
+    <div class="section-shell section-pad grid gap-14 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-20">
+      <div class="rich-text">
+        <Content />
+      </div>
+      <aside>
+        <h2 class="text-2xl">
+          {locale === "es" ? "Servicios implementados" : "Services provided"}
+        </h2>
+        <ul class="mt-5 border-t border-line">
+          {data.servicesProvided.map((service) => (
+            <li class="border-b border-line py-3.5 text-ink">{service}</li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <ClosingSection dictionary={dictionary} locale={locale} />
+</ContentLayout>

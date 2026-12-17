@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470">
+  <defs>
+    <linearGradient id="orbit" x1="0" y1="0" x2="800" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#d9dde5"/>
+      <stop offset=".3" stop-color="#7d8696"/>
+      <stop offset=".55" stop-color="#f7f8fa"/>
+      <stop offset=".78" stop-color="#8a92a1"/>
+      <stop offset="1" stop-color="#eceef2"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="400" cy="235" rx="372" ry="150" transform="rotate(-22 400 235)" fill="none" stroke="url(#orbit)" stroke-width="12"/>
+</svg>

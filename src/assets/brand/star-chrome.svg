@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="chrome" x1="80" y1="80" x2="320" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e6e9ef"/>
+      <stop offset=".22" stop-color="#b4bac6"/>
+      <stop offset=".42" stop-color="#6f7888"/>
+      <stop offset=".5" stop-color="#aab1bd"/>
+      <stop offset=".58" stop-color="#ffffff"/>
+      <stop offset=".72" stop-color="#d5d9e0"/>
+      <stop offset="1" stop-color="#a3aab6"/>
+    </linearGradient>
+  </defs>
+  <path d="M200 0C208 118 250 178 400 200C250 222 208 282 200 400C192 282 150 222 0 200C150 178 192 118 200 0Z" fill="url(#chrome)"/>
+</svg>

@@ -1,72 +1,71 @@
 ---
-import { DEFAULT_MEDIA_IMAGE } from "@/lib/site";
 import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { localizePath, type Locale, type SiteDictionary } from "@/lib/site";
 
 interface Props {
-  dictionary: import("@/lib/site").SiteDictionary;
-  empresas: import("astro:content").CollectionEntry<"empresas">[];
+  dictionary: SiteDictionary;
+  empresas: CollectionEntry<"empresas">[];
 }
 
 const { dictionary, empresas } = Astro.props;
+const t = dictionary.home.companies;
+
+const entries = empresas.map((empresa) => {
+  const [locale, slug] = empresa.id.split("/") as [Locale, string];
+  return {
+    empresa,
+    href: localizePath(locale, `empresas/${slug}`),
+    key: empresa.id.replaceAll("/", "-"),
+  };
+});
 ---
 
-<section class="pb-24">
-  <div class="section-shell">
-    <div class="max-w-3xl">
-      <p class="editorial-label eyebrow-rule">
-        {dictionary.home.companies.eyebrow}
-      </p>
-      <h2 class="mt-6 text-4xl font-semibold text-ink md:text-6xl">
-        {dictionary.home.companies.title}
-      </h2>
-      <p class="mt-6 text-lg leading-8 text-muted">
-        {dictionary.home.companies.description}
-      </p>
+<section class="dot-grid bg-panel">
+  <div class="section-shell section-pad">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-end">
+      <div>
+        <h2 class="heading-lg max-w-[13ch]">{t.title}</h2>
+        <p class="lead mt-5 max-w-[38ch] text-sub">{t.description}</p>
+      </div>
+      <dl class="grid grid-cols-3 gap-4 md:gap-8">
+        {t.stats.map((stat) => (
+          <div class="flex flex-col-reverse justify-end border-t-2 border-strategic pt-4">
+            <dt class="mt-1 leading-snug text-muted max-sm:text-sm">
+              {stat.label}
+            </dt>
+            <dd class="font-display text-3xl font-bold tracking-tight text-ink md:text-5xl">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
 
-    <div
-      class="mt-12 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-    >
-      {
-        empresas.map((empresa) => {
-          const isEn = empresa.id.startsWith("en/");
-          const slug = empresa.id.replace(/^(es|en)\//, "");
-          const href = isEn ? `/en/empresas/${slug}` : `/empresas/${slug}`;
-
-          return (
-            <a href={href} class="group block h-full">
-              <article class="surface-card flex h-full flex-col rounded-4xl border border-line bg-panel p-4 transition-all duration-500 md:hover:-translate-y-2 md:hover:border-strategic md:hover:shadow-2xl md:hover:shadow-strategic/10">
-                {/* Contenedor de Imagen Optimizado */}
-                <div class="relative mb-6 aspect-4/5 w-full overflow-hidden rounded-3xl bg-ink/5">
-                  <Image
-                    src={empresa.data.featuredImage ?? DEFAULT_MEDIA_IMAGE}
-                    alt={empresa.data.name}
-                    class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                    loading="lazy"
-                    transition:name={`hero-image-${empresa.id.replace(/\//g, "-")}`}
-                  />
-
-                  {/* Overlay sutil para mejorar legibilidad si fuera necesario */}
-                  <div class="absolute inset-0 bg-linear-to-t from-ink/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                </div>
-
-                <div class="px-2 pb-4">
-                  <h3
-                    class="text-2xl font-bold text-ink transition-colors duration-300 group-hover:text-strategic"
-                    transition:name={`title-${empresa.id.replace(/\//g, "-")}`}
-                  >
-                    {empresa.data.name}
-                  </h3>
-
-                  <div class="mt-2 inline-block text-[10px] font-bold uppercase tracking-[0.25em] text-strategic/80">
-                    {empresa.data.industry}
-                  </div>
-                </div>
-              </article>
-            </a>
-          );
-        })
-      }
-    </div>
+    <ul class="mt-14 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
+      {entries.map(({ empresa, href, key }) => (
+        <li>
+          <a href={href} class="group block">
+            <div class="media-frame aspect-4/5">
+              <Image
+                src={empresa.data.featuredImage}
+                alt=""
+                width={540}
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-700 ease-fluid group-hover:scale-105"
+                transition:name={`hero-image-${key}`}
+              />
+            </div>
+            <h3
+              class="mt-4 text-xl transition-colors group-hover:text-strategic"
+              transition:name={`title-${key}`}
+            >
+              {empresa.data.name}
+            </h3>
+            <p class="mt-1.5 text-sm text-sub">{empresa.data.industry}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>

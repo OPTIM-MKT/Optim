@@ -10,19 +10,16 @@ const { dictionary } = Astro.props;
 const t = dictionary.home.testimonials;
 ---
 
-<section id="testimonios" class="snap-section flex flex-col justify-center py-20 min-h-[70vh]">
-  <div class="section-shell">
-    <p class="editorial-label eyebrow-rule">{t.eyebrow}</p>
-    <h2 class="mt-6 max-w-3xl text-4xl font-semibold text-ink md:text-6xl">
-      {t.title}
-    </h2>
-  </div>
-
-  <div class="mt-12 w-full overflow-hidden">
-    <TestimonioSlider
-      client:visible
-      items={t.items as any}
-      ariaLabel={t.ariaLabel}
-    />
+<section id="testimonios" class="bg-canvas">
+  <div class="section-shell section-pad">
+    <h2 class="heading-lg max-w-[14ch]">{t.title}</h2>
+    <div class="mt-12">
+      <TestimonioSlider
+        client:visible
+        items={t.items}
+        ariaLabel={t.ariaLabel}
+        labels={{ branch: t.branchLabel, prev: t.prev, next: t.next }}
+      />
+    </div>
   </div>
 </section>

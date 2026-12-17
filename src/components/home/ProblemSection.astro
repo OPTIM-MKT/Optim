@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import laptop from "@/assets/design.png";
+import Logo from "@/components/brand/Logo.astro";
+import SectionBand from "@/components/brand/SectionBand.astro";
+import { Button } from "@/components/ui/Button";
+import { localizePath, type Locale, type SiteDictionary } from "@/lib/site";
+
+interface Props {
+  dictionary: SiteDictionary;
+  locale: Locale;
+}
+
+const { dictionary, locale } = Astro.props;
+const t = dictionary.home.problem;
+
+// Posición de cada puesto alrededor de la laptop, como en la lámina original.
+const placements = [
+  "left-0 top-[4%] rotate-6",
+  "right-0 top-[9%] -rotate-[10deg]",
+  "left-[-3%] top-[24%] -rotate-[8deg]",
+  "right-[-2%] top-[29%] rotate-[5deg]",
+  "left-[-2%] top-[46%] -rotate-1",
+  "right-[-3%] top-[48%] rotate-[9deg]",
+  "left-[1%] top-[74%] -rotate-[8deg]",
+  "right-0 top-[79%] -rotate-[11deg]",
+];
+---
+
+<section class="on-light bg-niebla">
+  <SectionBand label={t.band} />
+  <div class="dot-grid">
+    <div class="section-shell section-pad grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div class="relative mx-auto w-full max-w-[34rem] px-[9%]">
+        <div class="relative">
+          <Image
+            src={laptop}
+            alt={t.imageAlt}
+            width={688}
+            class="h-auto w-full mix-blend-multiply"
+          />
+          {
+            /* La ilustración trae el texto en español; en inglés se cubre solo esa línea. */
+            locale !== "es" && (
+              <p
+                aria-hidden="true"
+                class="absolute top-[36%] left-[15%] flex h-[11%] w-[72%] items-center justify-center bg-[#ebebed] text-center text-[clamp(0.85rem,3.6vw,1.35rem)] leading-tight text-azul"
+              >
+                {t.screen}
+              </p>
+            )
+          }
+        </div>
+        <ul class="absolute inset-0">
+          {t.roles.map((role, index) => (
+            <li
+              class:list={[
+                "chip absolute bg-[#23262e] text-white shadow-float max-sm:px-2.5 max-sm:py-1 max-sm:text-[0.6875rem]",
+                placements[index],
+              ]}
+            >
+              {role}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="heading-lg">
+          {t.titlePre} <Logo class="h-[0.86em] align-[-0.19em]" /> {t.titlePost}
+        </h2>
+        <p class="lead mt-6 max-w-[42ch] text-sub">{t.description}</p>
+        <Button
+          variant="simple"
+          size="lg"
+          className="mt-8"
+          href={localizePath(locale, "about")}
+        >
+          {t.cta}
+        </Button>
+      </div>
+    </div>
+  </div>
+</section>

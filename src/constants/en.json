@@ -1,27 +1,27 @@
 {
   "seo": {
-    "defaultTitle": "Optim | Creativity that captures. Calculation that converts.",
-    "defaultDescription": "Optim builds strategic marketing systems powered by creativity that captures and calculation that converts: strategy, content, paid media, branding, web and CRM aligned for growth.",
+    "defaultTitle": "Optim | Your external marketing department",
+    "defaultDescription": "You don't need to hire a marketing department to have one. Strategy, content, production, web and ads coordinated by a single team.",
     "pages": {
       "home": {
-        "title": "Optim | Strategic marketing agency",
-        "description": "Optim home page: strategy, creativity, performance media, branding, web and CRM connected in one growth system."
+        "title": "Optim | Your marketing department, without hiring one",
+        "description": "Marketing with direction for companies, industry, real estate and creators. Ten specialties coordinated by a single team."
       },
       "about": {
-        "title": "About Optim | Strategy, clarity and execution",
-        "description": "Learn about Optim's philosophy, method and business branches for brands that need commercial structure."
+        "title": "About | Marketing with direction",
+        "description": "Meet Optim: the team, how we work and Nor, the bird that never gets lost."
       },
       "services": {
-        "title": "Services | What we do and how we do it",
-        "description": "Strategic marketing, content, paid media, branding, web and CRM services explained through a business lens."
+        "title": "Services | One team, ten specialties",
+        "description": "Strategy, planning, social, filming, editing, design, branding, websites, Meta Ads and Google Ads with a single team."
       },
       "pricing": {
-        "title": "Pricing | Packages and operating models",
-        "description": "Explore Optim's base plans and pricing for strategy, content, performance and commercial systems."
+        "title": "Tailored solutions | Compare needs, not prices",
+        "description": "We don't sell packages. We build the team your business needs and quote it to measure."
       },
       "contact": {
-        "title": "Contact | Book a diagnostic with Optim",
-        "description": "Form, map, phone numbers and social links to get in touch with Optim and start a strategic diagnostic."
+        "title": "Contact | Message us NORTE",
+        "description": "Message us NORTE and let's talk about your business. Form, WhatsApp, phone and social channels."
       }
     }
   },
@@ -31,139 +31,252 @@
     "services": "Services",
     "pricing": "Pricing",
     "contact": "Contact",
-    "cta": "Book a diagnostic"
-  },
-  "common": {
-    "scrollLabel": "Scroll",
-    "statsLabel": "Indicators",
-    "startingAt": "Starting at",
-    "month": "/month",
-    "quoteCta": "Request a proposal"
+    "cta": "Message us NORTE",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "theme": "Theme",
+    "toggleTheme": "Toggle light or dark theme",
+    "toTop": "Back to top"
   },
   "home": {
     "hero": {
-      "kicker": "Strategic marketing agency",
-      "headline": "Your brand deserves more than likes.",
-      "headlineAccent": "It deserves results.",
-      "subheadline": "Scroll-stopping creativity + sales-closing strategy. Everything connected in one system.",
-      "ctaPrimary": "Book your diagnostic",
-      "ctaSecondary": "See services",
+      "ariaLabel": "Cover",
+      "next": "Swipe",
       "slides": [
         {
-          "eyebrow": "Creativity that captures",
-          "title": "We make them stop scrolling.",
-          "description": "Premium content that positions your brand and makes it impossible to ignore."
+          "theme": "ink",
+          "art": "star",
+          "label": "Growth Agency + Digital Marketing",
+          "title": "You don't need to hire a marketing department",
+          "accent": "to have one",
+          "description": "Strategy, organization, creativity, expertise and execution, coordinated in one place.",
+          "ctaLabel": "Message us NORTE",
+          "ctaPath": "contact"
         },
         {
-          "eyebrow": "Calculation that converts",
-          "title": "Every dollar spent, tracked.",
-          "description": "Data, optimization and discipline to turn attention into real sales."
+          "theme": "ink",
+          "art": "orbit",
+          "label": "10 specialties",
+          "title": "A complete marketing team.",
+          "accent": "Without hiring one",
+          "description": "10 specialties coordinated by a single team.",
+          "ctaLabel": "See services",
+          "ctaPath": "services"
         },
         {
-          "eyebrow": "Complete system",
-          "title": "From idea to CRM. No gaps.",
-          "description": "Strategy, content, ads, web and follow-up connected as one engine."
+          "theme": "light",
+          "art": "nor",
+          "label": "Finding your North",
+          "title": "Posting is not the same as",
+          "accent": "advertising",
+          "description": "The difference between organic and optimized content.",
+          "ctaLabel": "See the tip",
+          "ctaPath": "#tip"
+        }
+      ]
+    },
+    "problem": {
+      "band": "Our direction",
+      "imageAlt": "Hands on a laptop. On screen, a worried face and the text: That's a lot of roles to hire and coordinate.",
+      "screen": "That's a lot of roles to hire and coordinate.",
+      "roles": [
+        "Strategy",
+        "Content",
+        "Website",
+        "Filming",
+        "Graphic design",
+        "Video editing",
+        "Photography",
+        "Campaigns"
+      ],
+      "titlePre": "At",
+      "titlePost": "we already have that team, working in the same direction.",
+      "description": "And when the project calls for it, we bring in specialist partner agencies.",
+      "cta": "Meet the team"
+    },
+    "specialties": {
+      "title": "One team,",
+      "accent": "ten specialties.",
+      "description": "You don't hire everything. We build only what your business needs.",
+      "items": [
+        {
+          "name": "Strategy",
+          "description": "What to say, to whom and why."
+        },
+        {
+          "name": "Planning",
+          "description": "Calendar, priorities and dates."
+        },
+        {
+          "name": "Social and content",
+          "description": "Ideas, copy, scheduling and measurement."
+        },
+        {
+          "name": "Filming",
+          "description": "We come to your business to film."
+        },
+        {
+          "name": "Editing",
+          "description": "Videos with rhythm and subtitles."
+        },
+        {
+          "name": "Graphic design",
+          "description": "Pieces that explain what you sell."
+        },
+        {
+          "name": "Branding",
+          "description": "A clear, consistent brand."
+        },
+        {
+          "name": "Websites",
+          "description": "Your best salesperson works 24/7."
         }
       ],
-      "stats": [
-        {
-          "value": "5M+",
-          "label": "Generated Views"
-        },
-        {
-          "value": "1000+",
-          "label": "Qualified Leads"
-        },
-        {
-          "value": "5,000+",
-          "label": "Followers Gained"
-        }
-      ]
+      "ally": {
+        "badge": "Partner",
+        "items": [
+          {
+            "name": "Meta Ads",
+            "description": "Reach new customers on Facebook and Instagram."
+          },
+          {
+            "name": "Google Ads",
+            "description": "Show up when someone searches for what you sell."
+          }
+        ],
+        "note": "Our paid media team designs the strategy; specialist partner agencies execute it."
+      },
+      "cta": "See services"
+    },
+    "hub": {
+      "title": "You talk to a single team.",
+      "description": "Optim coordinates everything: one channel, instead of seven chats to get marketing done.",
+      "center": "OPTIM",
+      "cta": "Message us NORTE"
     },
     "pillars": {
-      "eyebrow": "Pillars",
-      "title": "Creativity + Strategy. One without the other fails.",
-      "description": "Pretty without strategy just entertains. Numbers without narrative bore. We merge both forces to move business.",
-      "items": [
-        {
-          "title": "Creativity that captures",
-          "description": "Concepts and assets that feel native, get shared organically and elevate your brand perception."
-        },
-        {
-          "title": "Calculation that converts",
-          "description": "Clear hypotheses, real metrics and constant optimization. Zero vanity metrics."
-        }
-      ]
-    },
-    "servicesPreview": {
-      "eyebrow": "Services",
-      "title": "A marketing system, not a list of deliverables.",
-      "items": [
-        "Marketing Strategy",
-        "Content Creation",
-        "Digital Advertising",
-        "Branding",
-        "Websites and Landing Pages",
-        "CRM Integration"
+      "title": "More than",
+      "accent": "looking good.",
+      "averageTitle": "What an average agency shows",
+      "average": [
+        "Pretty designs",
+        "Posts",
+        "Likes",
+        "A tidy feed"
+      ],
+      "averageNote": "All of that matters, but it isn't the goal.",
+      "optimTitle": "What we go after at Optim",
+      "statement": "We don't just make your brand look good.",
+      "statementAccent": "We make your business move forward, grow and sell more.",
+      "goals": [
+        "More customers",
+        "More sales opportunities",
+        "Visibility",
+        "Brand recognition",
+        "Positioning",
+        "Traffic and visits",
+        "Campaigns with a goal",
+        "Attention that becomes opportunity",
+        "Clearer product communication",
+        "Measurable results"
       ]
     },
     "process": {
-      "eyebrow": "Process",
-      "title": "5 steps. From winging it to a growth machine.",
+      "title": "We don't sell packages.",
+      "accent": "We build your team.",
       "steps": [
         {
-          "title": "Diagnostic",
-          "description": "X-ray of your business: where you are, what's broken and where the opportunity lives."
+          "title": "We talk",
+          "description": "We get to know your business and what you want to achieve."
         },
         {
-          "title": "Strategy",
-          "description": "Messaging, channels and clear priorities. A map before we execute."
+          "title": "We understand",
+          "description": "Commercial goal, audience, channels and starting point."
         },
         {
-          "title": "Production",
-          "description": "Content, assets and experiences with commercial intent. Nothing decorative."
+          "title": "Your team",
+          "description": "Only the areas you need: in-house and partners."
         },
         {
-          "title": "Distribution",
-          "description": "Organic + paid. Right message, right audience, right moment."
+          "title": "A quote made to measure",
+          "description": "Scope, deliverables, calendar and measurement."
         },
         {
-          "title": "Optimization",
-          "description": "We iterate on real data. Adjust, scale and double down on what works."
+          "title": "Execution and reporting",
+          "description": "A single channel and results reviews."
         }
-      ]
+      ],
+      "note": "Every business pays only for what it needs.",
+      "noteDetail": "Before we design, we ask what you want to sell."
+    },
+    "tip": {
+      "series": "Finding your North",
+      "issue": "Weekly tip no. 01",
+      "title": "Posting is not the same as",
+      "accent": "advertising",
+      "description": "You need both.",
+      "mistakesTitle": "The 2 mistakes",
+      "mistakes": [
+        "Advertising without content to back you up.",
+        "Posting without ads that reach people."
+      ],
+      "organic": {
+        "name": "Organic",
+        "items": [
+          "Seen by people who already follow you.",
+          "Builds trust within your community.",
+          "Builds your digital portfolio."
+        ]
+      },
+      "optimized": {
+        "name": "Optimized",
+        "items": [
+          "Your message reaches new audiences.",
+          "Targeted by experts.",
+          "Becomes measurable and improvable."
+        ]
+      }
+    },
+    "direction": {
+      "title": "You run your business.",
+      "titleSecond": "We handle the reach.",
+      "norAlt": "Nor, Optim's mascot, pointing the way",
+      "clients": "Optim clients"
     },
     "branches": {
-      "eyebrow": "Branches",
-      "title": "Industry specialists. Not generalists.",
-      "items": [
+      "title": "Marketing for real businesses.",
+      "description": "Companies, industry, real estate and creators who need to sell, not just post."
+    },
+    "companies": {
+      "title": "Real results. Not promises.",
+      "description": "Cases with a commercial goal and a process, not just aesthetics.",
+      "stats": [
         {
-          "name": "Optim MKT Digital",
-          "description": "Growth for brands that need clarity, content and performance under one logic."
+          "value": "5M+",
+          "label": "Views generated"
         },
         {
-          "name": "Optim MKT Inmobiliario",
-          "description": "Qualified leads for developers, brokers and real estate firms. From click to close."
+          "value": "1,000+",
+          "label": "Qualified leads generated"
         },
         {
-          "name": "Optim Creator Studios",
-          "description": "Positioning and monetization for creators ready to operate as a brand."
-        },
-        {
-          "name": "Optim Productions",
-          "description": "Premium audiovisual production: campaigns, commercials and high-impact brand assets."
+          "value": "5,000+",
+          "label": "Followers gained"
         }
       ]
     },
-    "companies": {
-      "eyebrow": "Companies",
-      "title": "Real results. Not promises.",
-      "description": "Success stories, real industries and metrics that speak for themselves."
+    "closing": {
+      "title": "Ready to get started?",
+      "description": "Get in touch today and let's talk about your business.",
+      "cta": "Message us NORTE",
+      "norAlt": "Nor, Optim's mascot, smiling"
     },
     "testimonials": {
-      "eyebrow": "Testimonials",
       "title": "What our clients say",
       "ariaLabel": "Client Testimonials",
+      "branchLabel": "Worked with",
+      "prev": "Previous testimonial",
+      "next": "Next testimonial",
       "items": [
         {
           "id": "t1",
@@ -191,21 +304,90 @@
         }
       ]
     },
-    "closing": {
-      "title": "Stop winging it. Start scaling.",
-      "description": "Book a free diagnostic. We identify your critical gaps and design the system your business needs.",
-      "cta": "Book now"
-    },
     "worksSlider": {
-      "headline": "Our Works",
-      "title": "What we build for our clients"
+      "title": "What we build for our clients",
+      "ariaLabel": "Our Works"
     }
   },
   "aboutPage": {
     "hero": {
-      "eyebrow": "About",
-      "title": "We connect perception with results. Period.",
-      "description": "Creative direction + strategic thinking + commercial ops. Brands that look great and sell better."
+      "title": "Marketing with",
+      "accent": "direction",
+      "description": "We give direction to the marketing of real businesses: companies, industry, real estate and creators who need to sell, not just post."
+    },
+    "positioning": {
+      "title": "Your external",
+      "accent": "marketing department.",
+      "items": [
+        {
+          "name": "You hire",
+          "text": "A team, not a position."
+        },
+        {
+          "name": "You coordinate",
+          "text": "One team and one channel."
+        },
+        {
+          "name": "You focus",
+          "text": "You run your business. We run your marketing."
+        }
+      ]
+    },
+    "benefits": {
+      "title": "Five reasons to",
+      "accent": "choose Optim.",
+      "items": [
+        {
+          "title": "A complete team",
+          "description": "Instead of hiring one person, you get a team of specialists."
+        },
+        {
+          "title": "Less stress",
+          "description": "You share your business information; we coordinate and execute."
+        },
+        {
+          "title": "Multidisciplinary",
+          "description": "A specialist for every part: our own team and partner agencies."
+        },
+        {
+          "title": "Any business",
+          "description": "You know your business. We know how to push it forward on social."
+        },
+        {
+          "title": "Campaigns to grow",
+          "description": "Posting builds trust; advertising puts you in front of new customers."
+        }
+      ]
+    },
+    "team": {
+      "title": "The crew",
+      "description": "People hire people. These are the ones steering your marketing."
+    },
+    "nor": {
+      "title": "Meet Nor.",
+      "accent": "The bird that never gets lost.",
+      "description": "The Arctic tern makes the longest migration in the animal kingdom: from the Arctic to Antarctica and back, every year. Optim is the agency that knows where it's going; Nor is that idea with wings.",
+      "distance": "~70,000 km",
+      "distanceNote": "a year on average. Egevang et al., PNAS 2010",
+      "alt": "Nor, an Arctic tern with a blue scarf",
+      "facts": [
+        {
+          "term": "Name",
+          "value": "Nor, from NORTE (north)"
+        },
+        {
+          "term": "Role",
+          "value": "Navigator of the Optim crew"
+        },
+        {
+          "term": "Superpower",
+          "value": "Never loses its heading"
+        },
+        {
+          "term": "Motto",
+          "value": "“Before I fly, I ask where we're going.”"
+        }
+      ]
     },
     "story": {
       "title": "Why we exist",
@@ -227,15 +409,13 @@
           "description": "If it doesn't strengthen perception or conversion, it doesn't belong."
         }
       ]
-    },
-    "branchesTitle": "Optim branches",
-    "teamNote": "One strategic cell: strategy, creativity, production, media and automation. One team, one vision."
+    }
   },
   "servicesPage": {
     "hero": {
-      "eyebrow": "Services",
-      "title": "What we do. No fluff.",
-      "description": "Perception, acquisition and follow-up in one system. Every service has a clear role in growing your business."
+      "title": "What we do.",
+      "accent": "No fluff",
+      "description": "Ten specialties, one team. Results and sales aren't a separate service: they're how every area works."
     },
     "intro": {
       "title": "We don't sell loose pieces.",
@@ -264,7 +444,7 @@
       },
       {
         "title": "Digital Advertising",
-        "summary": "Meta Ads + Google Ads (and any other digital advertising platform)",
+        "summary": "Meta Ads and Google Ads: our paid media team designs the strategy and specialist partner agencies execute it.",
         "image": "/images/serSlider/publi.avif",
         "how": [
           "Smart campaign architecture.",
@@ -313,70 +493,34 @@
         ]
       }
     ],
-    "method": {
-      "title": "How we operate",
-      "items": [
-        "First, we listen to your business.",
-        "We design a concrete route.",
-        "We produce with strategic intent.",
-        "We distribute and measure fast.",
-        "We iterate on data, not assumptions."
+    "route": {
+      "titlePre": "The",
+      "titlePost": "route",
+      "steps": [
+        "Content that builds trust",
+        "Campaigns that attract new audiences",
+        "Results based on data",
+        "Execution with direction"
       ]
     }
   },
   "pricingPage": {
     "hero": {
-      "eyebrow": "Pricing",
-      "title": "Clear packages for different levels of need.",
-      "description": "Base pricing to help you evaluate the level of system you need. Every final proposal adjusts to scope, volume and industry."
+      "title": "You don't hire everything.",
+      "accent": "Only what you need",
+      "description": "Scope, deliverables and calendar are defined with you in every quote."
     },
-    "plans": [
-      {
-        "name": "Base",
-        "price": "$12,900",
-        "description": "For brands that need to organize messaging, presence and a first acquisition structure.",
-        "features": [
-          "Initial strategic diagnostic",
-          "Monthly content direction",
-          "1 conversion landing page",
-          "Base analytics setup"
-        ]
-      },
-      {
-        "name": "Growth",
-        "price": "$24,900",
-        "description": "For businesses already selling and ready for a more serious content, media and follow-up system.",
-        "features": [
-          "Monthly strategy",
-          "Recurring content production",
-          "Meta Ads and Google Ads management",
-          "Funnel and CRM optimization"
-        ],
-        "highlighted": true
-      },
-      {
-        "name": "Scale",
-        "price": "$44,900",
-        "description": "For brands or developments that need integral operation, speed and higher iteration capacity.",
-        "features": [
-          "Dedicated strategic cell",
-          "Multichannel campaign system",
-          "Premium branding and assets",
-          "Extended commercial automation"
-        ]
-      }
-    ],
     "custom": {
       "title": "Need a custom proposal?",
       "description": "We also take project-based work: branding, sites, launch campaigns, audiovisual production or focused CRM implementation."
-    },
-    "note": "Prices in MXN. Ad spend and advanced third-party production costs are not included."
+    }
   },
   "contactPage": {
     "hero": {
-      "eyebrow": "Contact",
-      "title": "Let’s talk. No strings, just context.",
-      "description": "Tell us what you’re building, what you’ve tried and where the friction lives. We add value from the first touchpoint."
+      "title": "Message us NORTE and",
+      "accent": "let's talk about your business",
+      "description": "NORTE opens a conversation: tell us what you sell, what you've tried and where you want to go.",
+      "norAlt": "Nor, Optim's mascot, waving"
     },
     "details": {
       "title": "Contact channels",
@@ -387,7 +531,8 @@
       "whatsappLabel": "WhatsApp",
       "whatsapp": "+52 81 2120 8500",
       "address": "Los Soles 133, Zona Loma Larga Oriente, 66266 San Pedro Garza García, N.L.",
-      "mapLabel": "Open reference location"
+      "mapLabel": "Open reference location",
+      "whatsappCta": "Send NORTE on WhatsApp"
     },
     "socials": [
       {
@@ -406,26 +551,75 @@
         "label": "Facebook",
         "href": "https://www.facebook.com/profile.php?id=61577944496755"
       }
-    ],
-    "form": {
-      "title": "Tell us about the project",
-      "description": "Placeholder form ready to connect later to your CRM or backend.",
-      "name": "Name",
-      "email": "Email",
-      "company": "Company",
-      "phone": "Phone",
-      "service": "Service of interest",
-      "budget": "Estimated budget",
-      "message": "Project context",
-      "submit": "Send request"
-    }
+    ]
   },
   "footer": {
-    "tagline": "Creativity that captures. Calculation that converts.",
-    "description": "Let’s talk. No strings, just context.",
+    "tagline": "Marketing with direction.",
+    "description": "We make the un-Instagrammable sell.",
     "navigationTitle": "Navigation",
     "contactTitle": "Contact",
     "socialTitle": "Social",
-    "copyright": "Optim. All rights reserved."
+    "copyright": "Optim. All rights reserved.",
+    "descriptor": "Growth Agency + Digital Marketing"
+  },
+  "needs": {
+    "title": "Compare needs,",
+    "accent": "not prices.",
+    "description": "Which one is you? Pick the line you identify with and see the team we'd build.",
+    "forLabel": "For",
+    "teamLabel": "Your team",
+    "cta": "This is my case",
+    "norAlt": "Nor, Optim's mascot, thinking",
+    "items": [
+      {
+        "name": "Get my marketing in order",
+        "quote": "I post when I can, with no plan or goal.",
+        "team": [
+          "Strategy",
+          "Planning",
+          "Social management"
+        ],
+        "audience": "Businesses that already post, but without direction."
+      },
+      {
+        "name": "Be seen",
+        "quote": "My business is good, but nobody sees it on social.",
+        "team": [
+          "Content",
+          "On-site filming",
+          "Editing"
+        ],
+        "audience": "Industry, B2B, real estate and sports."
+      },
+      {
+        "name": "Look professional",
+        "quote": "My brand or website doesn't reflect who we are.",
+        "team": [
+          "Branding",
+          "Design",
+          "Website"
+        ],
+        "audience": "Companies that outgrew their image."
+      },
+      {
+        "name": "Reach new customers",
+        "quote": "The same people always follow me.",
+        "team": [
+          "Meta Ads (partner)",
+          "Content",
+          "Strategy"
+        ],
+        "audience": "Businesses ready to invest in reach."
+      },
+      {
+        "name": "Be found",
+        "quote": "My customers search on Google and I don't show up.",
+        "team": [
+          "Google Ads (partner)",
+          "Website"
+        ],
+        "audience": "Services people actively search for."
+      }
+    ]
   }
 }

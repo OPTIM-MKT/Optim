@@ -1,235 +1,181 @@
 ---
+import { FiGlobe } from "react-icons/fi";
+import Logo from "@/components/brand/Logo.astro";
 import ThemeToggle from "@/components/shared/ThemeToggle.astro";
+import { Button } from "@/components/ui/Button";
 import {
   localizePath,
   navigationSlugs,
   normalizePath,
   switchLocalePath,
   type Locale,
+  type SiteDictionary,
 } from "@/lib/site";
-import { Button } from "@/components/ui/Button";
-import { FiGlobe, FiCalendar } from "react-icons/fi";
-import Logo from "@/assets/images/optim.png";
-import { Image } from "astro:assets";
 
 interface Props {
   locale: Locale;
-  dictionary: import("@/lib/site").SiteDictionary;
+  dictionary: SiteDictionary;
   currentPath: string;
   sticky?: boolean;
 }
 
 const { locale, dictionary, currentPath, sticky = false } = Astro.props;
+const { navigation } = dictionary;
 
 const labels = [
-  dictionary.navigation.home,
-  dictionary.navigation.about,
-  dictionary.navigation.services,
-  // dictionary.navigation.pricing,
-  dictionary.navigation.contact,
+  navigation.home,
+  navigation.about,
+  navigation.services,
+  // navigation.pricing,
+  navigation.contact,
 ];
 
-const normalizedCurrentPath = normalizePath(currentPath);
+const activePath = normalizePath(currentPath);
+const links = navigationSlugs.map((slug, index) => {
+  const href = localizePath(locale, slug);
+  return { href, label: labels[index], isActive: activePath === href };
+});
+
 const alternateLocale: Locale = locale === "es" ? "en" : "es";
 const alternatePath = switchLocalePath(currentPath, alternateLocale);
 ---
 
 <header
   class:list={[
-    "z-50 border-b border-line bg-canvas/85 backdrop-blur-xl",
+    "z-50 border-b border-line bg-canvas",
     sticky ? "sticky top-0" : "relative",
   ]}
 >
-  <div class="section-shell py-4! relative">
-    <div class="flex items-center justify-between gap-6">
-      <a href={localizePath(locale)} class="z-50 block">
-        <Image
-          src={Logo}
-          alt="Logo Optimizacion y Transformacion"
-          class="h-10 w-auto object-contain py-0.5"
-        />
-      </a>
+  <div class="section-shell flex h-18 items-center justify-between gap-6">
+    <a href={localizePath(locale)} class="relative z-50 flex text-ink">
+      <Logo class="h-9" />
+    </a>
 
-      {/* Desktop Navigation */}
-      <nav class="hidden items-center gap-6 lg:flex">
-        {navigationSlugs.map((slug, index) => {
-          const href = localizePath(locale, slug);
-          const isActive =
-            normalizedCurrentPath === href ||
-            (slug === "" && normalizedCurrentPath === localizePath(locale));
-
-          return (
-            <a
-              href={href}
-              class:list={[
-                "text-sm font-medium transition-colors duration-300",
-                isActive ? "text-strategic" : "text-muted hover:text-ink",
-              ]}
-            >
-              {labels[index]}
-            </a>
-          );
-        })}
-      </nav>
-
-      {/* Desktop Right Actions & Mobile Toggle */}
-      <div class="flex items-center gap-3 z-50">
-        {/* ThemeToggle & CTA are hidden on mobile */}
-        <div class="hidden items-center gap-3 lg:flex">
-          <ThemeToggle />
-        </div>
-
-        {/* Language switch is always visible */}
-        <Button
-          variant="simple"
-          href={alternatePath}
-          aria-label={
-            locale === "es" ? "Switch to English" : "Cambiar a español"
-          }
+    <nav class="hidden items-center gap-8 lg:flex">
+      {links.map(({ href, label, isActive }) => (
+        <a
+          href={href}
+          aria-current={isActive ? "page" : undefined}
+          class:list={[
+            "flex h-18 items-center border-b-2 font-medium transition-colors duration-200",
+            isActive
+              ? "border-strategic text-ink"
+              : "border-transparent text-muted hover:text-ink",
+          ]}
         >
-          <span class="shrink-0 text-lg">
-            <FiGlobe />
-          </span>
-          {alternateLocale.toUpperCase()}
-        </Button>
+          {label}
+        </a>
+      ))}
+    </nav>
 
-        <div class="hidden lg:block">
-          <Button variant="primary" href={localizePath(locale, "contact")}>
-            <span class="shrink-0 text-lg">
-              <FiCalendar />
-            </span>
-            {dictionary.navigation.cta}
-          </Button>
-        </div>
-
-        {/* Hamburger Button (Mobile Only) */}
-        <button
-          id="mobile-menu-toggle"
-          class="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-full border border-line bg-canvas text-ink transition-colors hover:bg-panel lg:hidden"
-          aria-label="Abrir menú"
-          aria-expanded="false"
-        >
-          <span class="h-0.5 w-4 rounded-full bg-current transition-transform duration-300 origin-center"></span>
-          <span class="h-0.5 w-4 rounded-full bg-current transition-transform duration-300 origin-center"></span>
-        </button>
+    <div class="relative z-50 flex items-center gap-2.5">
+      <div class="hidden lg:block">
+        <ThemeToggle label={navigation.toggleTheme} />
       </div>
+
+      <Button
+        variant="simple"
+        href={alternatePath}
+        aria-label={locale === "es" ? "Switch to English" : "Cambiar a español"}
+      >
+        <FiGlobe slot="icon" />
+        {alternateLocale.toUpperCase()}
+      </Button>
+
+      <div class="hidden lg:block">
+        <Button href={localizePath(locale, "contact")}>{navigation.cta}</Button>
+      </div>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="flex size-11 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full border border-line text-ink lg:hidden"
+        aria-label={navigation.openMenu}
+        aria-expanded="false"
+        aria-controls="mobile-menu-drawer"
+        data-label-open={navigation.openMenu}
+        data-label-close={navigation.closeMenu}
+      >
+        <span class="h-0.5 w-4 rounded-full bg-current transition-transform duration-300"></span>
+        <span class="h-0.5 w-4 rounded-full bg-current transition-transform duration-300"></span>
+      </button>
     </div>
   </div>
 
-  {/* Mobile Drawer Overlay */}
   <div
     id="mobile-menu-drawer"
-    class="fixed inset-0 top-0 left-0 z-40 flex h-dvh w-full flex-col bg-canvas px-6 pt-24 pb-8 transition-transform duration-500 ease-fluid lg:hidden translate-x-full"
-    aria-hidden="true"
+    inert
+    class="dot-grid invisible fixed inset-0 z-40 flex h-dvh w-full flex-col overflow-y-auto bg-canvas px-6 pt-28 pb-8 opacity-0 transition-[opacity,visibility] duration-300 data-open:visible data-open:opacity-100 lg:hidden"
   >
-    <nav class="flex flex-col gap-6 text-2xl font-semibold tracking-tight text-ink mt-8">
-      {navigationSlugs.map((slug, index) => {
-        const href = localizePath(locale, slug);
-        const isActive =
-          normalizedCurrentPath === href ||
-          (slug === "" && normalizedCurrentPath === localizePath(locale));
-
-        return (
-          <a
-            href={href}
-            class:list={[
-              "transition-colors duration-300 mobile-nav-link",
-              isActive ? "text-strategic" : "text-muted hover:text-ink",
-            ]}
-          >
-            {labels[index]}
-          </a>
-        );
-      })}
+    <nav class="flex flex-col">
+      {links.map(({ href, label, isActive }) => (
+        <a
+          href={href}
+          aria-current={isActive ? "page" : undefined}
+          class:list={[
+            "border-b border-line py-4 font-display text-4xl font-bold tracking-tight",
+            isActive ? "text-strategic" : "text-ink",
+          ]}
+        >
+          {label}
+        </a>
+      ))}
     </nav>
 
-    <div class="mt-auto flex flex-col gap-6 border-t border-line pt-8">
+    <div class="mt-auto space-y-6 pt-10">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
-          Tema
-        </span>
-        <ThemeToggle />
+        <span class="text-muted">{navigation.theme}</span>
+        <ThemeToggle label={navigation.toggleTheme} />
       </div>
       <Button
-        variant="primary"
+        size="lg"
         href={localizePath(locale, "contact")}
-        className="w-full py-4 px-6 text-sm flex mobile-nav-link"
+        className="w-full"
       >
-        <span class="shrink-0 text-lg">
-          <FiCalendar />
-        </span>
-        {dictionary.navigation.cta}
+        {navigation.cta}
       </Button>
     </div>
   </div>
 </header>
 
 <script>
-  function initMobileMenu() {
-    const toggleBtn = document.getElementById("mobile-menu-toggle");
+  // Listeners delegados en document: sobreviven a las transiciones de vista sin duplicarse.
+  const setMenu = (open: boolean) => {
+    const toggle = document.getElementById("mobile-menu-toggle");
     const drawer = document.getElementById("mobile-menu-drawer");
-    const navLinks = document.querySelectorAll(".mobile-nav-link");
-    const lines = toggleBtn?.querySelectorAll("span");
+    if (!toggle || !drawer) return;
 
-    if (!toggleBtn || !drawer || !lines || lines.length !== 2) return;
+    const [top, bottom] = toggle.querySelectorAll("span");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute(
+      "aria-label",
+      (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? "",
+    );
+    drawer.toggleAttribute("data-open", open);
+    drawer.inert = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+    top.style.transform = open ? "translateY(4px) rotate(45deg)" : "";
+    bottom.style.transform = open ? "translateY(-4px) rotate(-45deg)" : "";
+  };
 
-    // TypeScript strict-null narrowing for the closure
-    const btn = toggleBtn as HTMLButtonElement;
-    const drw = drawer as HTMLElement;
-    const line1 = lines[0] as HTMLElement;
-    const line2 = lines[1] as HTMLElement;
+  const isOpen = () =>
+    document.getElementById("mobile-menu-drawer")?.hasAttribute("data-open") ??
+    false;
 
-    let isOpen = false;
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (event.target.closest("#mobile-menu-toggle")) setMenu(!isOpen());
+    else if (event.target.closest("#mobile-menu-drawer a")) setMenu(false);
+  });
 
-    function toggleMenu() {
-      isOpen = !isOpen;
-
-      btn.setAttribute("aria-expanded", isOpen.toString());
-      drw.setAttribute("aria-hidden", (!isOpen).toString());
-
-      if (isOpen) {
-        drw.classList.remove("translate-x-full");
-        drw.classList.add("translate-x-0");
-        document.body.style.overflow = "hidden";
-
-        // Animate burger to X
-        line1.style.transform = "translateY(4px) rotate(45deg)";
-        line2.style.transform = "translateY(-4px) rotate(-45deg)";
-      } else {
-        drw.classList.remove("translate-x-0");
-        drw.classList.add("translate-x-full");
-        document.body.style.overflow = "";
-
-        // Reset burger
-        line1.style.transform = "translateY(0) rotate(0)";
-        line2.style.transform = "translateY(0) rotate(0)";
-      }
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isOpen()) {
+      setMenu(false);
+      document.getElementById("mobile-menu-toggle")?.focus();
     }
+  });
 
-    btn.addEventListener("click", toggleMenu);
-
-    navLinks.forEach((link) => {
-      link.addEventListener("click", () => {
-        if (isOpen) toggleMenu();
-      });
-    });
-
-    // Handle escape key
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && isOpen) {
-        toggleMenu();
-      }
-    });
-
-    // Handle resize
-    window.addEventListener("resize", () => {
-      if (window.innerWidth >= 1024 && isOpen) {
-        toggleMenu();
-      }
-    });
-  }
-
-  // Run on first load and after Astro view transitions
-  initMobileMenu();
-  document.addEventListener("astro:after-swap", initMobileMenu);
+  window
+    .matchMedia("(min-width: 64rem)")
+    .addEventListener("change", () => isOpen() && setMenu(false));
 </script>

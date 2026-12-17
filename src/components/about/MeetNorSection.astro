@@ -1,0 +1,40 @@
+---
+import Nor from "@/components/brand/Nor.astro";
+import type { SiteDictionary } from "@/lib/site";
+
+interface Props {
+  dictionary: SiteDictionary;
+}
+
+const { dictionary } = Astro.props;
+const t = dictionary.aboutPage.nor;
+---
+
+<section class="on-light bg-hielo">
+  <div class="section-shell section-pad grid items-center gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-20">
+    <Nor pose="principal" alt={t.alt} class="mx-auto w-full max-w-sm" />
+
+    <div>
+      <h2 class="heading-lg max-w-[16ch]">
+        {t.title} <span class="text-[#2f49df]">{t.accent}</span>
+      </h2>
+      <p class="lead mt-6 max-w-[54ch] text-ink">{t.description}</p>
+
+      <p class="mt-8 text-ink">
+        <strong class="block font-display text-5xl leading-none font-bold tracking-tight md:text-6xl">
+          {t.distance}
+        </strong>
+        <span class="mt-2 block text-sm">{t.distanceNote}</span>
+      </p>
+
+      <dl class="mt-10 grid gap-x-10 sm:grid-cols-2">
+        {t.facts.map((fact) => (
+          <div class="border-t border-ink/20 py-4">
+            <dt class="text-sm text-sub">{fact.term}</dt>
+            <dd class="mt-1 text-lg font-semibold text-ink">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

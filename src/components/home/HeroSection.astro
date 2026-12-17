@@ -1,17 +1,24 @@
 ---
-import SwiperCarousel, { type HeroSlide } from "@/components/SwiperCarousel";
+import HeroCarousel, { type HeroSlide } from "@/components/home/HeroCarousel";
+import { localizePath, type Locale, type SiteDictionary } from "@/lib/site";
 
 interface Props {
-  slides: HeroSlide[];
-  ariaLabel: string;
+  dictionary: SiteDictionary;
+  locale: Locale;
 }
 
-const { slides, ariaLabel } = Astro.props;
+const { dictionary, locale } = Astro.props;
+const { slides, ariaLabel, next } = dictionary.home.hero;
+
+const items = slides.map(({ ctaPath, ...slide }) => ({
+  ...slide,
+  ctaHref: ctaPath.startsWith("#") ? ctaPath : localizePath(locale, ctaPath),
+})) as HeroSlide[];
 ---
 
-<SwiperCarousel
+<HeroCarousel
   client:load
-  variant="hero"
-  items={slides}
+  items={items}
   ariaLabel={ariaLabel}
+  nextLabel={next}
 />

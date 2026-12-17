@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span
+  role="img"
+  aria-label="Optim"
+  class:list={["brand-logo", className]}
+></span>

@@ -1,13 +1,14 @@
 ---
 import { getCollection } from "astro:content";
-
-import Layout from "@/layouts/Layout.astro";
-import PageHero from "@/components/shared/PageHero.astro";
+import ClosingSection from "@/components/home/ClosingSection.astro";
+import SpecialtiesSection from "@/components/home/SpecialtiesSection.astro";
+import WorksSlider from "@/components/home/WorksSlider";
 import CaseStudiesSection from "@/components/services/CaseStudiesSection.astro";
+import NeedsSection from "@/components/services/NeedsSection.astro";
+import RouteSection from "@/components/services/RouteSection.astro";
 import ServicesGridSection from "@/components/services/ServicesGridSection.astro";
-import ServicesMethodSection from "@/components/services/ServicesMethodSection.astro";
-import WorksSlider from "../home/WorksSlider";
-
+import PageHero from "@/components/shared/PageHero.astro";
+import Layout from "@/layouts/Layout.astro";
 import { getDictionary, type Locale } from "@/lib/site";
 
 interface Props {
@@ -27,19 +28,16 @@ const empresas = (await getCollection("empresas"))
   description={dictionary.seo.pages.services.description}
   pageKey="services"
 >
-  <PageHero
-    eyebrow={dictionary.servicesPage.hero.eyebrow}
-    title={dictionary.servicesPage.hero.title}
-    description={dictionary.servicesPage.hero.description}
-    isPrimary={true}
-    isLogo={true}
-  />
+  <PageHero {...dictionary.servicesPage.hero} />
+  <SpecialtiesSection dictionary={dictionary} locale={locale} showCta={false} />
   <ServicesGridSection dictionary={dictionary} locale={locale} />
+  <NeedsSection dictionary={dictionary} locale={locale} />
+  <RouteSection dictionary={dictionary} />
   <WorksSlider
     client:visible
-    headText={dictionary.home.worksSlider.headline}
     title={dictionary.home.worksSlider.title}
+    ariaLabel={dictionary.home.worksSlider.ariaLabel}
   />
   <CaseStudiesSection dictionary={dictionary} empresas={empresas} />
-  <ServicesMethodSection dictionary={dictionary} locale={locale} />
+  <ClosingSection dictionary={dictionary} locale={locale} />
 </Layout>

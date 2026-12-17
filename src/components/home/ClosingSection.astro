@@ -1,66 +1,30 @@
 ---
-import { localizePath, type Locale } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
-import { FiCalendar } from "react-icons/fi";
+import { localizePath, type Locale, type SiteDictionary } from "@/lib/site";
 
 interface Props {
-  dictionary: import("@/lib/site").SiteDictionary;
+  dictionary: SiteDictionary;
   locale: Locale;
-  isSnap?: boolean;
 }
 
-const { dictionary, locale, isSnap = true } = Astro.props;
-
-const bgImage =
-  "https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=2874&auto=format&fit=crop";
+const { dictionary, locale } = Astro.props;
+const t = dictionary.home.closing;
 ---
 
-<section class={isSnap ? "snap-section flex items-center" : "py-10"}>
-  <div class="section-shell py-10">
-    <article class="relative overflow-hidden rounded-[2.5rem]">
-      {/* Background image */}
-      <div
-        class="absolute inset-0 bg-cover bg-center"
-        style={`background-image: url('${bgImage}');`}
-      >
-      </div>
-
-      {/* Dark gradient overlay */}
-      <div
-        class="absolute inset-0 bg-linear-to-r from-black/80 via-black/70 to-black/50"
-      >
-      </div>
-
-      {/* Content */}
-      <div
-        class="relative z-10 grid gap-8 p-8 md:p-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end"
-      >
-        <div>
-          <p
-            class="text-sm font-semibold uppercase tracking-[0.22em] text-white/60"
-          >
-            {dictionary.navigation.contact}
-          </p>
-          <h2
-            class="mt-6 max-w-4xl text-4xl font-semibold text-white md:text-6xl"
-          >
-            {dictionary.home.closing.title}
-          </h2>
-          <p class="mt-6 max-w-2xl text-lg leading-8 text-white/80">
-            {dictionary.home.closing.description}
-          </p>
-        </div>
-
-        <Button
-          variant="primary"
-          href={localizePath(locale, "contact")}
-          isFalse={true}
-          className="h-fit bg-strategic text-white px-8 py-4 hover:shadow-lg hover:shadow-strategic/30 hover:animate-none delay-700"
-        >
-          <span class="shrink-0 text-lg"><FiCalendar /></span>
-          {dictionary.home.closing.cta}
-        </Button>
-      </div>
-    </article>
+<section class="on-ink glow-center">
+  <div class="section-shell section-pad flex flex-col items-center text-center">
+    <h2 class="heading-xl max-w-[14ch]">{t.title}</h2>
+    <img
+      src="/nor/svg/avatar_senal.svg"
+      alt={t.norAlt}
+      width="320"
+      height="320"
+      loading="lazy"
+      class="mt-10 w-56 rounded-full md:w-72"
+    />
+    <p class="lead mt-10 max-w-[34ch] text-ink">{t.description}</p>
+    <Button size="lg" className="mt-8" href={localizePath(locale, "contact")}>
+      {t.cta}
+    </Button>
   </div>
 </section>

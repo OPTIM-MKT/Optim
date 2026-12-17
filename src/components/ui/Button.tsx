@@ -1,104 +1,79 @@
-import React from "react";
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ReactNode,
+} from "react";
 
-export type ButtonVariant = "primary" | "black&white" | "simple" | "glass";
-export type ButtonSize = "sm" | "md" | "lg";
+export type ButtonVariant = "primary" | "simple";
+export type ButtonSize = "md" | "lg";
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface BaseProps {
+  /** `primary` es Señal sobre claro y Lima sobre Tinta: el token decide. */
   variant?: ButtonVariant;
   size?: ButtonSize;
-  icon?: React.ReactNode;
-  isFalse?: boolean;
-  isImage?: boolean;
-  href?: string;
+  icon?: ReactNode;
   className?: string;
-  asChild?: boolean;
+  children?: ReactNode;
 }
 
-export const Button = React.forwardRef<
-  HTMLButtonElement | HTMLAnchorElement,
-  ButtonProps
->(
-  (
-    { variant = "primary", size = "md", icon, isFalse = false, isImage = false, href, className = "", children, ...props },
-    forwardedRef
-  ) => {
-    // Determine base classes
-    const baseClasses =
-      "inline-flex items-center justify-center gap-2 transition-transform duration-300 font-semibold uppercase tracking-[0.2em]";
-      
-    // Determine sizes
-    let sizeClasses = "";
-    if (variant !== "glass") {
-      switch (size) {
-        case "sm":
-          sizeClasses = "px-3 py-1.5 text-[0.65rem]";
-          break;
-        case "lg":
-          sizeClasses = "px-8 py-4 text-sm";
-          break;
-        case "md":
-        default:
-          sizeClasses = "px-5 py-2.5 text-xs";
-          break;
-      }
-    } else {
-      sizeClasses = "h-10 w-10 md:h-12 md:w-12";
-    }
+type LinkProps = BaseProps &
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof BaseProps> & {
+    href: string;
+  };
 
-    // Determine variant classes
-    let variantClasses = "";
-    switch (variant) {
-      case "primary":
-        variantClasses = "bg-ink text-canvas rounded-full hover:-translate-y-0.5";
-        break;
-      case "black&white":
-        variantClasses = "rounded-full hover:-translate-y-0.5";
-        if (isImage) {
-          variantClasses += " bg-white text-black transition-colors hover:bg-white/90";
-        } else {
-          variantClasses += " border border-ink bg-canvas text-ink hover:bg-ink hover:text-canvas";
-        }
-        break;
-      case "simple":
-        variantClasses = "rounded-full border border-line hover:bg-panel bg-transparent text-ink transition-colors duration-300";
-        break;
-      case "glass":
-        variantClasses = "rounded-full border border-white/20 bg-white/10 text-white backdrop-blur-sm transition-all duration-300 hover:border-white/40 hover:bg-white/20";
-        break;
-    }
+type NativeButtonProps = BaseProps &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof BaseProps> & {
+    href?: undefined;
+  };
 
-    // Bounce animation if isFalse is true
-    const bounceClass = isFalse ? "animate-bounce" : "";
+export type ButtonProps = LinkProps | NativeButtonProps;
 
-    // Combine classes
-    const combinedClasses = `${baseClasses} ${sizeClasses} ${variantClasses} ${bounceClass} ${className}`.trim();
+const base =
+  "inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-full font-mono uppercase leading-none whitespace-nowrap transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60";
 
-    if (href) {
-      return (
-        <a
-          href={href}
-          className={combinedClasses}
-          ref={forwardedRef as React.Ref<HTMLAnchorElement>}
-          {...(props as any)}
-        >
-          {icon && <span className="shrink-0 text-lg">{icon}</span>}
-          {children}
-        </a>
-      );
-    }
+const sizes: Record<ButtonSize, string> = {
+  md: "min-h-11 px-5 text-[0.8125rem]",
+  lg: "min-h-13 px-7 text-sm",
+};
 
+const variants: Record<ButtonVariant, string> = {
+  primary:
+    "bg-cta text-on-cta hover:bg-[color-mix(in_srgb,var(--color-cta)_86%,var(--color-ink))]",
+  simple:
+    "border border-line text-ink hover:border-ink hover:bg-ink hover:text-canvas",
+};
+
+export function Button({
+  variant = "primary",
+  size = "md",
+  icon,
+  className = "",
+  children,
+  ...props
+}: ButtonProps) {
+  const classes = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
+  const content = (
+    <>
+      {icon && (
+        <span className="shrink-0 text-lg" aria-hidden="true">
+          {icon}
+        </span>
+      )}
+      {children}
+    </>
+  );
+
+  if (props.href !== undefined) {
     return (
-      <button
-        className={combinedClasses}
-        ref={forwardedRef as React.Ref<HTMLButtonElement>}
-        {...(props as any)}
-      >
-        {icon && <span className="shrink-0 text-lg">{icon}</span>}
-        {children}
-      </button>
+      <a className={classes} {...props}>
+        {content}
+      </a>
     );
   }
-);
 
-Button.displayName = "Button";
+  return (
+    <button type="button" className={classes} {...props}>
+      {content}
+    </button>
+  );
+}

@@ -1,53 +1,63 @@
 ---
-import { Icon } from "astro-icon/components";
+import starChrome from "@/assets/brand/star-chrome.svg";
+import type { SiteDictionary } from "@/lib/site";
 
 interface Props {
-  dictionary: import("@/lib/site").SiteDictionary;
+  dictionary: SiteDictionary;
 }
 
 const { dictionary } = Astro.props;
-
-const pillarIcons = ["fa6-solid/pen-nib", "fa6-solid/magnifying-glass-chart"];
+const t = dictionary.home.pillars;
 ---
 
-<section class="snap-section flex items-center">
-  <div class="section-shell py-20">
-    <div class="max-w-3xl">
-      <p
-        class="text-sm font-semibold uppercase tracking-[0.22em] text-white/60"
-      >
-        {dictionary.home.pillars.eyebrow}
-      </p>
-      <h2 class="mt-6 text-4xl font-semibold text-white md:text-6xl">
-        {dictionary.home.pillars.title}
-      </h2>
-      <p class="mt-6 text-lg leading-8 text-white/70">
-        {dictionary.home.pillars.description}
-      </p>
-    </div>
+<section class="bg-canvas">
+  <div class="section-shell section-pad">
+    <h2 class="heading-lg">
+      {t.title} <span class="text-strategic">{t.accent}</span>
+    </h2>
 
-    <!-- Sección  -->
-    <div class="mt-12 grid gap-6 md:grid-cols-2 group/pillars">
-      {
-        dictionary.home.pillars.items.map((pillar, index) => {
-          const iconName = pillarIcons[index % pillarIcons.length];
-          return (
-            <article class="rounded-4xl border border-white/10 bg-white/5 backdrop-blur-sm p-8 md:p-10 transition-all duration-500 hover:scale-[1.03] hover:border-strategic group-hover/pillars:opacity-40 group-hover/pillars:blur-[2px] hover:opacity-100! hover:blur-none! cursor-default">
-              <div class="flex items-start justify-between">
-                <p class="text-xs md:text-sm font-semibold uppercase tracking-[0.22em] text-cyan-500">
-                  {pillar.title}
-                </p>
-                <div class="text-3xl text-cyan-500">
-                  <Icon name={iconName} />
-                </div>
-              </div>
-              <p class="mt-8 text-xl font-semibold leading-tight text-white md:text-4xl">
-                {pillar.description}
-              </p>
-            </article>
-          );
-        })
-      }
+    <div class="mt-12 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div class="flex flex-col rounded-2xl bg-panel p-8 md:p-10">
+        <h3 class="font-sans text-base leading-snug font-medium tracking-normal text-muted">
+          {t.averageTitle}
+        </h3>
+        <ul class="mt-8 space-y-5">
+          {t.average.map((item) => (
+            <li class="font-display text-2xl font-bold tracking-tight text-muted">
+              <s class="decoration-2">{item}</s>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-auto pt-10">{t.averageNote}</p>
+      </div>
+
+      <div class="on-ink glow-corner relative rounded-2xl p-8 md:p-10">
+        <img
+          src={starChrome.src}
+          alt=""
+          width="72"
+          height="72"
+          loading="lazy"
+          class="brand-star absolute top-8 right-8 w-12 md:w-18"
+        />
+        <h3 class="pr-16 font-sans text-base leading-snug font-medium tracking-normal text-muted">
+          {t.optimTitle}
+        </h3>
+        <p class="mt-8 max-w-[26ch] font-display text-3xl leading-[1.12] font-bold tracking-tight text-ink md:text-4xl">
+          {t.statement} <span class="text-strategic">{t.statementAccent}</span>
+        </p>
+        <ul class="mt-10 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+          {t.goals.map((goal) => (
+            <li class="flex items-baseline gap-3">
+              <span
+                class="h-2 w-2 shrink-0 -translate-y-px rounded-full bg-strategic"
+                aria-hidden="true"
+              />
+              {goal}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </div>
 </section>

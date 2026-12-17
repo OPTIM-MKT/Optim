@@ -1,9 +1,13 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import StorySection from "@/components/about/StorySection.astro";
+import BenefitsSection from "@/components/about/BenefitsSection.astro";
+import MeetNorSection from "@/components/about/MeetNorSection.astro";
 import PrinciplesSection from "@/components/about/PrinciplesSection.astro";
-import TeamSection from "@/components/about/TeamSection.astro";
+import StorySection from "@/components/about/StorySection.astro";
+import TeamSection, {
+  type TeamMember,
+} from "@/components/about/TeamSection.astro";
 import PageHero from "@/components/shared/PageHero.astro";
+import Layout from "@/layouts/Layout.astro";
 import { getDictionary, type Locale } from "@/lib/site";
 
 interface Props {
@@ -12,12 +16,13 @@ interface Props {
 
 const { locale } = Astro.props;
 const dictionary = getDictionary(locale);
-const teamMembers = [
+const { hero, team } = dictionary.aboutPage;
+const isEs = locale === "es";
+
+const teamMembers: TeamMember[] = [
   {
-    id: "ceo",
     name: "César Lozano",
-    role: locale === "es" ? "CEO" : "CEO",
-    image: "/images/placeholders/team-1.svg",
+    role: "CEO",
     email: "cesarlozano@optimmkt.com",
     socials: [
       {
@@ -26,41 +31,26 @@ const teamMembers = [
       },
     ],
   },
+  { name: "Marcelo Figueroa", role: "Project Manager" },
   {
-    id: "project-manager",
-    name: "Marcelo Figueroa",
-    role: locale === "es" ? "Project Manager" : "Project Manager",
-    image: "/images/placeholders/team-3.svg",
-  },
-  {
-    id: "design-director",
     name: "Sandra Sandoval",
-    role: "Directora de Diseño",
-    image: "/images/placeholders/team-4.svg",
+    role: isEs ? "Directora de Diseño" : "Design Director",
   },
   {
-    id: "ops",
     name: "Raúl Garza",
-    role: locale === "es" ? "Director de Edición" : "Editor Director",
-    image: "/images/placeholders/team-3.svg",
+    role: isEs ? "Director de Edición" : "Editing Director",
   },
   {
-    id: "web-development-lead",
     name: "Leonel Elizarraraz",
-    role: locale === "es" ? "Líder de Desarrollo Web" : "Web Development Lead",
-    image: "/images/placeholders/team-4.svg",
+    role: isEs ? "Líder de Desarrollo Web" : "Web Development Lead",
   },
   {
-    id: "strategic-advisor",
     name: "Carlos Urrutia",
-    role: locale === "es" ? "Asesor Estratégico" : "Strategic Advisor",
-    image: "/images/placeholders/team-3.svg",
+    role: isEs ? "Asesor Estratégico" : "Strategic Advisor",
   },
   {
-    id: "ops",
     name: "Faruk Dieck",
-    role: locale === "es" ? "Director de Edición" : "Editor Director",
-    image: "/images/placeholders/team-4.svg",
+    role: isEs ? "Director de Edición" : "Editing Director",
   },
 ];
 ---
@@ -71,18 +61,14 @@ const teamMembers = [
   description={dictionary.seo.pages.about.description}
   pageKey="about"
 >
-  <PageHero
-    eyebrow={dictionary.aboutPage.hero.eyebrow}
-    title={dictionary.aboutPage.hero.title}
-    description={dictionary.aboutPage.hero.description}
-    isPrimary={true}
-    isLogo={true}
-  />
+  <PageHero {...hero} art="orbit" />
   <StorySection dictionary={dictionary} />
+  <BenefitsSection dictionary={dictionary} />
+  <MeetNorSection dictionary={dictionary} />
   <TeamSection
     members={teamMembers}
-    eyebrow={locale === "es" ? "Equipo" : "Team"}
-    title={locale === "es" ? "Equipo Optim" : "Optim Team"}
+    title={team.title}
+    description={team.description}
   />
   <PrinciplesSection dictionary={dictionary} />
 </Layout>

@@ -1,0 +1,23 @@
+---
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaWhatsapp,
+} from "react-icons/fa6";
+
+interface Props {
+  name: string;
+}
+
+const icons = {
+  LinkedIn: FaLinkedinIn,
+  WhatsApp: FaWhatsapp,
+  Instagram: FaInstagram,
+  Facebook: FaFacebookF,
+};
+
+const Icon = icons[Astro.props.name as keyof typeof icons];
+---
+
+{Icon && <Icon aria-hidden="true" />}

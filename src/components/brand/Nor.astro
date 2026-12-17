@@ -1,0 +1,25 @@
+---
+/**
+ * Nor, la mascota de Optim.
+ * Reglas de uso: un Nor por pieza, nunca sobre fondo Lima ni fusionado con el logo.
+ */
+interface Props {
+  pose: "principal" | "saludo" | "senala" | "celebra" | "piensa" | "graba";
+  /** Vacío cuando es decorativo. */
+  alt?: string;
+  class?: string;
+  loading?: "lazy" | "eager";
+}
+
+const { pose, alt = "", class: className, loading = "lazy" } = Astro.props;
+---
+
+<img
+  src={`/nor/svg/pose_${pose}.svg`}
+  alt={alt}
+  width="420"
+  height="430"
+  loading={loading}
+  decoding="async"
+  class:list={["h-auto", className]}
+/>

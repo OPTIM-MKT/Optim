@@ -1,0 +1,72 @@
+---
+import type { SiteDictionary } from "@/lib/site";
+
+interface Props {
+  dictionary: SiteDictionary;
+}
+
+const { dictionary } = Astro.props;
+const t = dictionary.home.tip;
+const groups = [
+  { ...t.organic, badge: "bg-[#23262e]" },
+  { ...t.optimized, badge: "bg-senal" },
+];
+---
+
+<section
+  id="tip"
+  class="on-light bg-[radial-gradient(circle_at_94%_52%,rgb(61_91_255/0.85)_0,rgb(61_91_255/0.35)_15rem,transparent_32rem),linear-gradient(135deg,#f4f5f7,#d3d5da)]"
+>
+  <div class="section-shell section-pad">
+    <div class="flex flex-wrap justify-between gap-x-8 gap-y-2">
+      <p class="tag text-ink">{t.series}</p>
+      <p class="tag text-ink">{t.issue}</p>
+    </div>
+
+    <div class="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+      <div class="flex flex-col">
+        <h2 class="heading-lg max-w-[13ch]">
+          {t.title} <span class="text-strategic">{t.accent}</span>.
+        </h2>
+
+        <div class="mt-10 max-w-md rounded-xl bg-white p-6 shadow-[0_18px_40px_-18px_rgba(11,13,18,0.35)] lg:mt-auto">
+          <h3 class="w-fit bg-senal/30 px-1 text-2xl">{t.mistakesTitle}</h3>
+          <ul class="mt-4 space-y-1.5 text-ink">
+            {t.mistakes.map((mistake) => (
+              <li>{mistake}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <p class="lead text-ink">{t.description}</p>
+        <div class="mt-5 space-y-5">
+          {groups.map((group) => (
+            <article class="rounded-2xl border border-white/70 bg-white/55 p-7 backdrop-blur-md md:p-8">
+              <h3
+                class:list={[
+                  "w-fit rounded-lg px-4 py-2 font-mono text-lg font-normal tracking-normal text-white",
+                  group.badge,
+                ]}
+              >
+                {group.name}
+              </h3>
+              <ul class="mt-5 space-y-2.5 text-lg text-ink">
+                {group.items.map((item) => (
+                  <li class="flex items-baseline gap-3">
+                    <span
+                      class="h-1.5 w-1.5 shrink-0 -translate-y-0.5 rounded-full bg-ink"
+                      aria-hidden="true"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

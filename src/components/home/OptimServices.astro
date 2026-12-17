@@ -1,56 +1,45 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import { localizePath, type Locale } from "@/lib/site";
 
 interface Props {
-  title?: string;
-  eyebrow?: string;
-  description?: string;
-  units?: CollectionEntry<"optim">[];
+  units: CollectionEntry<"optim">[];
 }
 
-const { title, eyebrow, description, units = [] } = Astro.props;
-
-const formatId = (id: string) => id.replace(/\//g, "-");
+const { units } = Astro.props;
+const entries = units.map((unit) => {
+  const [locale, slug] = unit.id.split("/") as [Locale, string];
+  return {
+    unit,
+    href: localizePath(locale, `optim/${slug}`),
+    key: unit.id.replaceAll("/", "-"),
+  };
+});
 ---
 
-<div class="grid gap-6 grid-cols-2 md:grid-cols-2 lg:grid-cols-4">
-  {
-    units
-      .sort((a, b) => a.data.order - b.data.order)
-      .map((unit) => {
-        const isEn = unit.id.startsWith("en/");
-        const slug = unit.id.replace(/^(es|en)\//, "");
-        const href = isEn ? `/en/optim/${slug}` : `/optim/${slug}`;
-
-        return (
-          <a href={href} class="group block h-full">
-            <article class="surface-card flex h-full flex-col rounded-4xl border border-line bg-panel p-4 transition-all duration-500 md:hover:-translate-y-2 md:hover:border-strategic md:hover:shadow-2xl md:hover:shadow-strategic/10">
-              {/* Image Wrapper con Transition Name */}
-              <div class="relative mb-6 aspect-4/5 w-full overflow-hidden rounded-3xl bg-ink/5">
-                <Image
-                  src={unit.data.featuredImage}
-                  alt={unit.data.title}
-                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-                  loading="lazy"
-                  transition:name={`hero-image-${formatId(unit.id)}`}
-                />
-
-                <div class="absolute inset-0 bg-linear-to-t from-ink/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              </div>
-
-              <div class="px-2 pb-4 flex flex-col">
-                {/* Title con Transition Name */}
-                <h3
-                  class="text-xl font-bold text-ink transition-colors duration-300 group-hover:text-strategic"
-                  transition:name={`title-${formatId(unit.id)}`}
-                >
-                  {unit.data.title}
-                </h3>
-              </div>
-            </article>
-          </a>
-        );
-      })
-  }
-</div>
+<ul class="grid grid-cols-2 gap-x-4 gap-y-10 md:gap-x-6 lg:grid-cols-4">
+  {entries.map(({ unit, href, key }) => (
+    <li>
+      <a href={href} class="group block">
+        <div class="media-frame aspect-4/5">
+          <Image
+            src={unit.data.featuredImage}
+            alt=""
+            width={640}
+            loading="lazy"
+            class="h-full w-full object-cover transition-transform duration-700 ease-fluid group-hover:scale-105"
+            transition:name={`hero-image-${key}`}
+          />
+        </div>
+        <h3
+          class="mt-5 text-xl transition-colors group-hover:text-strategic md:text-2xl"
+          transition:name={`title-${key}`}
+        >
+          {unit.data.title}
+        </h3>
+        <p class="mt-2 text-sub max-sm:text-sm">{unit.data.subtitle}</p>
+      </a>
+    </li>
+  ))}
+</ul>

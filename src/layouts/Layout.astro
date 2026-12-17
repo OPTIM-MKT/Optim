@@ -5,12 +5,12 @@ import Footer from "@/components/shared/Footer.astro";
 import Header from "@/components/shared/Header.astro";
 import ScrollToTop from "@/components/shared/ScrollToTop.astro";
 import {
-  DEFAULT_OG_IMAGE,
   getDictionary,
   localizePath,
   type Locale,
   type PageKey,
 } from "@/lib/site";
+import { Font } from "astro:assets";
 import { SEO } from "astro-seo";
 
 interface Props {
@@ -18,7 +18,6 @@ interface Props {
   title?: string;
   description?: string;
   pageKey: PageKey;
-  snap?: boolean;
   hideHeader?: boolean;
   hideFooter?: boolean;
   /** When true the header is position:sticky. Default: false. */
@@ -29,7 +28,6 @@ const {
   locale,
   title,
   description,
-  snap = false,
   hideHeader = false,
   hideFooter = false,
   stickyHeader = true,
@@ -43,7 +41,7 @@ const currentPathWithoutLocale = Astro.url.pathname.startsWith("/en/")
   : Astro.url.pathname === "/en"
     ? ""
     : Astro.url.pathname.slice(1);
-const seoImage = new URL("/images/optim.png", Astro.url).href;
+const seoImage = new URL("/images/optim-og.png", Astro.url).href;
 ---
 
 <!doctype html>
@@ -98,7 +96,7 @@ const seoImage = new URL("/images/optim.png", Astro.url).href;
           alt: seoTitle,
           width: 1200,
           height: 630,
-          type: "image/webp",
+          type: "image/png",
         },
       }}
       twitter={{
@@ -113,8 +111,10 @@ const seoImage = new URL("/images/optim.png", Astro.url).href;
         meta: [{ name: "generator", content: Astro.generator }],
       }}
     />
+    <Font cssVariable="--font-manrope" preload />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-space-mono" />
     <ClientRouter />
-    <title>{seoTitle}</title>
   </head>
   <body>
     {!hideHeader && (
@@ -125,11 +125,11 @@ const seoImage = new URL("/images/optim.png", Astro.url).href;
         sticky={stickyHeader}
       />
     )}
-    <main class="min-h-[calc(100vh-5rem)]">
+    <main class="min-h-[calc(100vh-4.5rem)]">
       <slot />
     </main>
     {!hideFooter && <Footer locale={locale} dictionary={dictionary} />}
-    <ScrollToTop />
+    <ScrollToTop label={dictionary.navigation.toTop} />
     <script>
       import Lenis from "lenis";
 
@@ -172,22 +172,11 @@ const seoImage = new URL("/images/optim.png", Astro.url).href;
       });
 
       const storageKey = "optim-theme";
-      const updateThemeUi = (theme: string) => {
-        document.querySelectorAll("[data-theme-label]").forEach((label) => {
-          label.textContent = theme === "dark" ? "Light" : "Dark";
-        });
-      };
-
       const applyTheme = (theme: string) => {
         document.documentElement.classList.toggle("dark", theme === "dark");
         document.documentElement.dataset.theme = theme;
         window.localStorage.setItem(storageKey, theme);
-        updateThemeUi(theme);
       };
-
-      document.addEventListener("astro:page-load", () => {
-        updateThemeUi(document.documentElement.dataset.theme ?? "light");
-      });
 
       // The module script runs once per session, which is fine for document listeners
       document.addEventListener("click", (event) => {
@@ -207,11 +196,3 @@ const seoImage = new URL("/images/optim.png", Astro.url).href;
     </script>
   </body>
 </html>
-
-<!-- <style>
-  html,
-  body {
-    width: 100%;
-    height: 100%;
-  }
-</style> -->

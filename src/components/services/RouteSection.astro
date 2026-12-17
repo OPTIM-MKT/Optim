@@ -1,0 +1,77 @@
+---
+import Logo from "@/components/brand/Logo.astro";
+import type { SiteDictionary } from "@/lib/site";
+
+interface Props {
+  dictionary: SiteDictionary;
+}
+
+const { dictionary } = Astro.props;
+const t = dictionary.servicesPage.route;
+
+// Puntos de la ruta en el lienzo de 1200×300; las etiquetas alternan arriba y abajo.
+const stops = [
+  { x: 120, y: 90, above: false },
+  { x: 440, y: 210, above: true },
+  { x: 760, y: 90, above: false },
+  { x: 1080, y: 210, above: true },
+];
+---
+
+<section class="dot-grid bg-panel">
+  <div class="section-shell section-pad">
+    <h2 class="heading-lg">
+      {t.titlePre} <Logo class="h-[0.86em] align-[-0.19em]" /> {t.titlePost}
+    </h2>
+
+    <div class="relative mt-14 lg:aspect-[1200/300]">
+      <svg
+        viewBox="0 0 1200 300"
+        class="absolute inset-0 hidden h-full w-full text-sub lg:block"
+        aria-hidden="true"
+      >
+        <path
+          d="M120 90C280 90 280 210 440 210S600 90 760 90S920 210 1080 210"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-dasharray="11 10"
+        ></path>
+        {stops.map(({ x, y }) => (
+          <circle cx={x} cy={y} r="10" fill="currentColor" />
+        ))}
+      </svg>
+
+      <ol class="max-lg:ml-2 max-lg:space-y-10 max-lg:border-l-[3px] max-lg:border-dashed max-lg:border-sub max-lg:pl-8">
+        {t.steps.map((step, index) => {
+          const { x, y, above } = stops[index];
+          return (
+            <li
+              class:list={[
+                "relative font-mono text-lg leading-snug text-ink lg:absolute lg:w-56 lg:-translate-x-1/2 lg:text-center",
+                above ? "lg:-translate-y-full lg:-mt-7" : "lg:mt-7",
+              ]}
+              style={`left:var(--x);top:var(--y);--px:${(x / 1200) * 100}%;--py:${(y / 300) * 100}%`}
+              data-stop
+            >
+              <span
+                class="absolute top-1 -left-[calc(2rem+9.5px)] size-4 rounded-full bg-sub lg:hidden"
+                aria-hidden="true"
+              />
+              {step}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 64rem) {
+    [data-stop] {
+      --x: var(--px);
+      --y: var(--py);
+    }
+  }
+</style>

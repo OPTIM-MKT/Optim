@@ -3,63 +3,88 @@
 @custom-variant dark (&:where(.dark,.dark *));
 
 @theme {
-  --font-sans: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
-  --font-display: "Satoshi", "Avenir Next", "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-manrope);
+  --font-mono: var(--font-space-mono);
 
+  /* Paleta Norte Digital (fija, no cambia con el tema) */
+  --color-tinta: #0b0d12;
+  --color-niebla: #f4f5f7;
+  --color-senal: #3d5bff;
+  --color-azul: #0a5c88;
+  --color-lima: #c8ff4d;
+  --color-hielo: #d6ddff;
+
+  /* Tokens semánticos (cambian según tema o superficie) */
   --color-canvas: #ffffff;
-  --color-ink: #0d0d0d;
-  --color-panel: #f4f4f5;
-  --color-panel-strong: #e4e4e7;
-  --color-strategic: #065d8a;
-  --color-strategic-soft: #e0f2fe;
-
-  --color-line: rgba(13, 13, 13, 0.12);
-  --color-muted: rgba(13, 13, 13, 0.66);
+  --color-ink: #0b0d12;
+  --color-panel: #f4f5f7;
+  --color-panel-strong: #e3e6ec;
+  --color-strategic: #3d5bff;
+  --color-sub: #0a5c88;
+  --color-muted: #4b5163;
+  --color-line: rgba(11, 13, 18, 0.14);
+  --color-cta: #3d5bff;
+  --color-on-cta: #ffffff;
+  --color-dot: rgba(11, 13, 18, 0.07);
 
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-snappy: cubic-bezier(0.2, 0.7, 0, 1);
 
-  --shadow-card: 0 18px 60px rgba(13, 13, 13, 0.08);
+  --shadow-float: 0 10px 24px -8px rgba(11, 13, 18, 0.35);
 }
 
 @layer base {
   :root {
     color-scheme: light;
-    background:
-      radial-gradient(circle at top left, rgba(6, 93, 138, 0.07), transparent 32%),
-      linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
   }
 
-  .dark {
+  /* Tema oscuro global, o una superficie Tinta dentro de cualquier tema */
+  .dark,
+  .on-ink {
     color-scheme: dark;
-    --color-canvas: #090909;
-    --color-ink: #f6f1e8;
-    --color-panel: #161616;
-    --color-panel-strong: #222222;
-    --color-strategic: #38bdf8; 
-    --color-strategic-soft: #082f49;
+    --color-canvas: #0b0d12;
+    --color-ink: #ffffff;
+    --color-panel: #141821;
+    --color-panel-strong: #262c39;
+    --color-strategic: #c8ff4d;
+    --color-sub: #d6ddff;
+    --color-muted: #b9bfcc;
+    --color-line: rgba(255, 255, 255, 0.16);
+    --color-cta: #c8ff4d;
+    --color-on-cta: #0b0d12;
+    --color-dot: rgba(255, 255, 255, 0.05);
+  }
 
-  
+  /* Superficie clara que se mantiene clara también en tema oscuro */
+  .on-light {
+    color-scheme: light;
+    --color-canvas: #ffffff;
+    --color-ink: #0b0d12;
+    --color-panel: #f4f5f7;
+    --color-panel-strong: #e3e6ec;
+    --color-strategic: #3d5bff;
+    --color-sub: #0a5c88;
+    --color-muted: #4b5163;
+    --color-line: rgba(11, 13, 18, 0.14);
+    --color-cta: #3d5bff;
+    --color-on-cta: #ffffff;
+    --color-dot: rgba(11, 13, 18, 0.07);
+  }
 
-    --color-line: rgba(246, 241, 232, 0.12);
-    --color-muted: rgba(246, 241, 232, 0.7);
-    --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.35);
-    
-    background:
-    radial-gradient(circle at top left, rgba(56, 189, 248, 0.1), transparent 30%),
-    linear-gradient(180deg, #080808 0%, #111111 100%);
+  .on-ink,
+  .on-light {
+    color: var(--color-ink);
   }
 
   html {
-    scroll-behavior: auto;
     background: var(--color-canvas);
-    scroll-behavior: auto; /* Lenis handles smooth scroll */
-
+    scroll-behavior: auto; /* Lenis maneja el scroll suave */
+    scroll-padding-top: 6rem;
   }
 
   body {
+    margin: 0;
     min-height: 100vh;
-    background: transparent;
     color: var(--color-ink);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
@@ -72,8 +97,13 @@
   }
 
   *::selection {
-    background: var(--color-strategic);
-    color: #fdf8f1;
+    background: var(--color-senal);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-strategic);
+    outline-offset: 3px;
   }
 
   a {
@@ -88,513 +118,215 @@
     font: inherit;
   }
 
+  input,
+  textarea {
+    caret-color: var(--color-senal);
+  }
+
   img {
     display: block;
     max-width: 100%;
   }
 
-  body {
-    @apply m-0;
-  }
-
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
+  h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.04em;
-    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    text-wrap: balance;
   }
 
   p {
     color: var(--color-muted);
+    text-wrap: pretty;
   }
 }
 
-@layer utilities {
+@layer components {
   .section-shell {
-    @apply mx-auto w-full max-w-7xl px-6 py-10 md:px-10;
+    @apply mx-auto w-full max-w-7xl px-6 md:px-10;
   }
 
-  .snap-section {
-    @apply relative min-h-screen snap-start snap-always;
+  .section-pad {
+    @apply py-20 md:py-28;
   }
 
-  .editorial-label {
-    @apply text-[0.7rem] font-semibold uppercase tracking-[0.26em];
-    color: var(--color-strategic);
+  .heading-xl {
+    @apply text-[2.6rem] sm:text-6xl lg:text-7xl;
   }
 
-  .eyebrow-rule {
-    position: relative;
-    padding-left: 1rem;
+  .heading-lg {
+    @apply text-4xl md:text-5xl lg:text-6xl;
   }
 
-  .eyebrow-rule::before {
-    position: absolute;
-    inset: 50% auto auto 0;
-    height: 1px;
-    width: 0.65rem;
+  .lead {
+    @apply text-lg leading-relaxed md:text-xl;
+  }
+
+  /* Etiquetas: Space Mono, siempre */
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full px-3.5 py-1.5;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  /* Retícula de rumbo */
+  .dot-grid {
+    background-image: radial-gradient(
+      circle,
+      var(--color-dot) 2.5px,
+      transparent 3px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* Brillo: Señal arriba a la derecha, Azul Optim abajo a la izquierda */
+  .glow-cover {
+    background:
+      radial-gradient(
+        circle at 84% 8%,
+        rgb(61 91 255 / 0.95) 0,
+        rgb(61 91 255 / 0.55) 14rem,
+        transparent 32rem
+      ),
+      radial-gradient(
+        circle at 12% 102%,
+        rgb(10 92 136 / 0.95) 0,
+        rgb(10 92 136 / 0.5) 13rem,
+        transparent 30rem
+      ),
+      var(--color-tinta);
+  }
+
+  .glow-center {
+    background:
+      radial-gradient(
+        circle at 50% 50%,
+        rgb(61 91 255 / 0.85) 0,
+        rgb(61 91 255 / 0.4) 16rem,
+        transparent 34rem
+      ),
+      var(--color-tinta);
+  }
+
+  .glow-corner {
+    background:
+      radial-gradient(
+        circle at 92% 88%,
+        rgb(61 91 255 / 0.75) 0,
+        rgb(61 91 255 / 0.28) 10rem,
+        transparent 21rem
+      ),
+      var(--color-tinta);
+  }
+
+  /* Logo y brújula como máscara: un solo archivo toma el color de la superficie */
+  .brand-logo {
+    display: inline-block;
+    aspect-ratio: 594 / 200;
     background: currentColor;
-    content: "";
-    transform: translateY(-50%);
+    mask: url("../assets/brand/logo-mask.png") center / contain no-repeat;
   }
 
-  .glass-panel {
-    background: color-mix(in srgb, var(--color-panel) 78%, transparent);
-    box-shadow: var(--shadow-card);
-    backdrop-filter: blur(14px);
+  .brand-compass {
+    display: block;
+    aspect-ratio: 488 / 486;
+    background: currentColor;
+    mask: url("../assets/brand/compass-mask.png") center / contain no-repeat;
+  }
+
+  .brand-star {
+    filter: drop-shadow(0 4px 18px rgb(214 221 255 / 0.45));
   }
 
   .media-frame {
-    @apply overflow-hidden rounded-4xl border border-line;
-    background: color-mix(in srgb, var(--color-panel) 68%, transparent);
-    box-shadow: var(--shadow-card);
+    @apply overflow-hidden rounded-2xl bg-panel;
   }
 
-  .grid-frame {
-    background-image:
-      linear-gradient(to right, var(--color-line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
-    background-size: 3rem 3rem;
+  /* Contenido markdown de casos y ramas */
+  .rich-text {
+    @apply max-w-[68ch] text-lg leading-relaxed text-muted;
   }
 
-  .surface-card {
-    @apply rounded-[1.75rem] border border-line;
-    background: color-mix(in srgb, var(--color-canvas) 78%, transparent);
+  .rich-text > * + * {
+    margin-top: 1.25rem;
+  }
+
+  .rich-text strong {
+    @apply font-semibold text-ink;
+  }
+
+  .rich-text ul {
+    @apply space-y-3;
+  }
+
+  .rich-text li {
+    position: relative;
+    padding-left: 1.5rem;
+  }
+
+  .rich-text li::before {
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+    height: 0.5rem;
+    width: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-strategic);
+    content: "";
   }
 }
 
-/* ─── Parallax wrapper — iOS fallback ─────────── */
-@supports (-webkit-touch-callout: none) {
-  .pillars-process-wrapper > div:first-child {
-    background-attachment: scroll;
-  }
-}
-
-/* ─── Swiper custom pagination ─────────────────── */
-.swiper-optim .swiper-pagination-bullet {
-  width: 6px;
-  height: 6px;
-  background: var(--color-panel-strong);
-  opacity: 1;
+/* ─── Swiper: paginación ───────────────────────── */
+.swiper-dots .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  margin: 0 !important;
   border-radius: 999px;
-  transition: width 0.3s var(--ease-fluid), background 0.3s;
-}
-
-.swiper-optim .swiper-pagination-bullet-active {
-  width: 20px;
-  background: var(--color-strategic);
-}
-
-
-/* ─── WorksSlider ────────────────────────────────────────────────────────────── */
-
-/* Shell override — full bleed padding control */
-.works-slider-shell {
-  width: 100%;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-}
-
-@media (min-width: 768px) {
-  .works-slider-shell {
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
-  }
-}
-
-/* Header */
-.works-slider-header {
-  margin-bottom: 3rem;
-}
-
-.works-slider-heading {
-  margin-top: 1rem;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
-  color: var(--color-ink);
-  max-width: 36ch;
-}
-
-/* Layout: indicators + swiper side-by-side */
-.works-slider-layout {
-  display: flex;
-  align-items: stretch;
-  gap: 2rem;
-}
-
-/* ── Side Indicators ──────────────────────────────────────────────────────── */
-.works-slider-indicators {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1.25rem;
-  flex-shrink: 0;
-  padding: 0.5rem 0;
-}
-
-.works-indicator-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0.25rem 0;
-  position: relative;
-}
-
-/* Vertical track */
-.works-indicator-track {
-  position: relative;
-  width: 2px;
-  height: 2.75rem;
-  background: var(--color-panel-strong);
-  border-radius: 999px;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.works-indicator-fill {
-  position: absolute;
-  inset: 0;
-  background: var(--color-strategic);
-  border-radius: 999px;
-  box-shadow:
-    0 0 8px 2px rgba(79, 70, 229, 0.55),
-    0 0 18px 4px rgba(79, 70, 229, 0.3);
-}
-
-/* Glow dot to the left of the label */
-.works-indicator-dot {
-  position: absolute;
-  left: -5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--color-strategic);
-  box-shadow:
-    0 0 10px 3px rgba(79, 70, 229, 0.7),
-    0 0 24px 6px rgba(79, 70, 229, 0.35);
-}
-
-/* Number label */
-.works-indicator-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--color-muted);
-  transition: color 0.25s ease;
-  font-variant-numeric: tabular-nums;
-  user-select: none;
-  white-space: nowrap;
-}
-
-.works-indicator-label--active {
-  color: var(--color-strategic);
-  text-shadow:
-    0 0 10px rgba(79, 70, 229, 0.6),
-    0 0 24px rgba(79, 70, 229, 0.3);
-}
-
-/* ── Swiper wrapper ───────────────────────────────────────────────────────── */
-.works-slider-swiper-wrapper {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.works-swiper {
-  width: 100%;
-  border-radius: 1.75rem;
-  overflow: hidden;
-  box-shadow:
-    0 24px 80px rgba(13, 13, 13, 0.12),
-    0 0 0 1px var(--color-line);
-}
-
-/* ── Slide ────────────────────────────────────────────────────────────────── */
-.works-slide {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: var(--color-panel);
-}
-
-@media (max-width: 640px) {
-  .works-slide {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-.works-slide-image-wrapper {
-  position: absolute;
-  inset: 0;
-}
-
-.works-slide-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 6s ease;
-  transform: scale(1.04);
-}
-
-.works-swiper .swiper-slide-active .works-slide-image {
-  transform: scale(1);
-}
-
-/* Gradient overlay */
-.works-slide-gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(9, 9, 9, 0.72) 0%,
-    rgba(9, 9, 9, 0.22) 45%,
-    transparent 80%
-  );
-}
-
-/* Caption */
-.works-slide-caption {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 2rem 2.25rem;
-  display: flex;
-  align-items: flex-end;
-  gap: 1.25rem;
-}
-
-.works-slide-number {
-  display: block;
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  color: var(--color-strategic);
-  text-shadow:
-    0 0 12px rgba(79, 70, 229, 0.8),
-    0 0 28px rgba(79, 70, 229, 0.45);
-  margin-bottom: 0.35rem;
-}
-
-.works-slide-title {
-  font-size: clamp(1.25rem, 3vw, 2rem);
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-/* Strategic corner glow */
-.works-slide-glow {
-  position: absolute;
-  bottom: -60px;
-  right: -60px;
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(79, 70, 229, 0.28) 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-  animation: works-pulse 3.5s ease-in-out infinite alternate;
-}
-
-@keyframes works-pulse {
-  from {
-    opacity: 0.6;
-    transform: scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-}
-
-/* ── Progress bar ─────────────────────────────────────────────────────────── */
-.works-progress-bar {
-  height: 2px;
-  background: var(--color-panel-strong);
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.works-progress-fill {
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--color-strategic),
-    #818cf8
-  );
-  box-shadow: 0 0 8px 2px rgba(79, 70, 229, 0.5);
-  border-radius: 999px;
-}
-
-/* ── Dark mode tweaks ─────────────────────────────────────────────────────── */
-.dark .works-swiper {
-  box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.4),
-    0 0 0 1px var(--color-line);
-}
-
-.dark .works-slide-gradient {
-  background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.85) 0%,
-    rgba(0, 0, 0, 0.3) 45%,
-    transparent 80%
-  );
-}
-
-/* ── Responsive: hide indicators on very small screens ─────────────────────── */
-@media (max-width: 420px) {
-  .works-slider-indicators {
-    display: none;
-  }
-}
-
-@media (min-width: 421px) and (max-width: 640px) {
-  .works-indicator-label {
-    display: none;
-  }
-  .works-indicator-track {
-    height: 2rem;
-  }
-}
-
-/* ── Caption pill — backdrop blur glass ──────────────────────────────── */
-.works-slide-caption-pill {
-  display: inline-block;
-  padding: 0.65rem 1.1rem;
-  border-radius: 1rem;
-  background: rgba(9, 9, 9, 0.45);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
-}
-
-/* ── ParallaxMedia — floating icon buttons ───────────────────────────── */
-.parallax-icon-cluster {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.parallax-icon-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(79, 70, 229, 0.18);
-  box-shadow:
-    0 4px 20px rgba(79, 70, 229, 0.18),
-    0 0 0 0 rgba(79, 70, 229, 0);
-  cursor: pointer;
+  background: var(--color-ink);
+  opacity: 0.3;
   transition:
-    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    background 0.3s ease;
-  text-decoration: none;
-  overflow: hidden;
-  flex-shrink: 0;
+    width 0.35s var(--ease-fluid),
+    opacity 0.35s;
 }
 
-.dark .parallax-icon-btn {
-  background: rgba(22, 22, 22, 0.88);
-  border-color: rgba(129, 140, 248, 0.22);
-  box-shadow:
-    0 4px 20px rgba(0, 0, 0, 0.4),
-    0 0 0 0 rgba(129, 140, 248, 0);
+.swiper-dots .swiper-pagination-bullet-active {
+  width: 28px;
+  background: var(--color-strategic);
+  opacity: 1;
 }
 
-.parallax-icon-btn:hover {
-  transform: translateY(-4px) scale(1.08);
-  box-shadow:
-    0 12px 36px rgba(79, 70, 229, 0.32),
-    0 0 0 3px rgba(79, 70, 229, 0.15);
-  background: #ffffff;
-}
-
-.dark .parallax-icon-btn:hover {
-  box-shadow:
-    0 12px 36px rgba(129, 140, 248, 0.35),
-    0 0 0 3px rgba(129, 140, 248, 0.2);
-  background: rgba(30, 30, 30, 0.95);
-}
-
-.parallax-icon-btn img {
-  width: 2.1rem;
-  height: 2.1rem;
-  object-fit: contain;
-  border-radius: 50%;
-  display: block;
-}
-
-@media (min-width: 768px) {
-  .parallax-icon-btn {
-    width: 4.25rem;
-    height: 4.25rem;
-  }
-  .parallax-icon-btn img {
-    width: 2.6rem;
-    height: 2.6rem;
+/* ─── Portada: el destello entra una vez y se queda ─ */
+@media (prefers-reduced-motion: no-preference) {
+  .star-arrive {
+    animation: star-arrive 1.4s var(--ease-fluid) both;
   }
 }
 
-/* ── Cluster wrap: vertical column of rows ───────────────────────────── */
-.parallax-cluster-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem;
-  pointer-events: auto;
-}
-
-/* Each row is a horizontal flex */
-.parallax-cluster-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-/* The single-icon top row: slightly offset to create triangle look */
-.parallax-cluster-row--single {
-  padding: 0 calc(3.5rem / 2 + 0.25rem); /* center above the 2 below */
-}
-
-@media (min-width: 768px) {
-  .parallax-cluster-wrap {
-    gap: 0.65rem;
-    padding: 1rem;
+@keyframes star-arrive {
+  from {
+    transform: rotate(-70deg) scale(0.72);
+    filter: drop-shadow(0 4px 60px rgb(214 221 255 / 0.95)) brightness(1.5);
   }
-  .parallax-cluster-row {
-    gap: 0.65rem;
-  }
-  .parallax-cluster-row--single {
-    padding: 0 calc(4.25rem / 2 + 0.325rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

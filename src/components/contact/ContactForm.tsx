@@ -16,6 +16,7 @@ import {
   FiSend,
   FiLoader,
 } from "react-icons/fi";
+import { Button } from "@/components/ui/Button";
 import {
   contactSchema,
   type ContactFormData,
@@ -42,16 +43,25 @@ function FieldWrapper({
     <div className="flex flex-col gap-1.5">
       <label
         htmlFor={fieldId}
-        className="text-xs font-semibold tracking-widest uppercase text-(--muted) flex items-center gap-1.5"
+        className="flex items-center gap-2 text-sm font-medium text-ink"
       >
-        {Icon && <Icon size={12} className="text-primary shrink-0" />}
+        {Icon && (
+          <Icon size={14} className="shrink-0 text-sub" aria-hidden="true" />
+        )}
         {label}
-        {required && <span className="text-primary ml-0.5">*</span>}
+        {required && (
+          <span className="text-strategic" aria-hidden="true">
+            *
+          </span>
+        )}
       </label>
       {children}
       {error && (
-        <p className="text-red-500 dark:text-red-400 text-xs font-medium mt-0.5 flex items-center gap-1">
-          <span className="inline-block w-1 h-1 rounded-full bg-red-500 shrink-0" />
+        <p
+          id={`${fieldId}-error`}
+          role="alert"
+          className="text-sm font-medium text-red-700 dark:text-red-300"
+        >
           {error}
         </p>
       )}
@@ -60,14 +70,17 @@ function FieldWrapper({
 }
 
 const inputBase =
-  "w-full rounded-xl px-4 py-3 text-sm font-medium " +
-  "bg-[var(--bg-2)] border border-[var(--border)] text-[var(--fg)] " +
-  "placeholder:text-[var(--muted)] " +
-  "transition-all duration-200 " +
-  "outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 " +
-  "disabled:opacity-50 disabled:pointer-events-none";
+  "min-h-12 w-full rounded-xl border border-ink/45 bg-canvas px-4 py-3 text-base text-ink " +
+  "placeholder:text-muted transition-[border-color,box-shadow] duration-200 outline-none " +
+  "focus:border-senal focus:ring-3 focus:ring-senal/30 " +
+  "disabled:pointer-events-none disabled:opacity-60";
 
-const inputError = "border-red-400 focus:border-red-400 focus:ring-red-400/20";
+const inputError = "border-red-600 focus:border-red-600 focus:ring-red-600/25";
+
+const errorProps = (fieldId: string, error?: string) => ({
+  "aria-invalid": Boolean(error),
+  "aria-describedby": error ? `${fieldId}-error` : undefined,
+});
 
 function InputField({
   label,
@@ -88,6 +101,7 @@ function InputField({
     >
       <input
         id={fieldId}
+        {...errorProps(fieldId, error)}
         className={`${inputBase} ${error ? inputError : ""} ${className ?? ""}`}
         {...rest}
       />
@@ -116,9 +130,10 @@ function SelectField({
     >
       <select
         id={fieldId}
+        {...errorProps(fieldId, error)}
         className={`${inputBase} cursor-pointer appearance-none ${error ? inputError : ""} ${className ?? ""}`}
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='%235b6470'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='1.5' stroke='%235b86ff'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E")`,
           backgroundRepeat: "no-repeat",
           backgroundPosition: "right 12px center",
           backgroundSize: "16px",
@@ -160,6 +175,7 @@ function TextareaField({
     >
       <textarea
         id={fieldId}
+        {...errorProps(fieldId, error)}
         rows={3}
         className={`${inputBase} resize-none ${error ? inputError : ""} ${className ?? ""}`}
         {...rest}
@@ -186,7 +202,7 @@ export default function ContactForm() {
         throw new Error(error.message || "Error al enviar el formulario.");
       }
 
-      toast.success("¡Mensaje enviado con éxito! 🎉", {
+      toast.success("Mensaje enviado", {
         description: "Nos pondremos en contacto contigo pronto.",
         duration: 6000,
       });
@@ -220,24 +236,22 @@ export default function ContactForm() {
         onSubmit={handleSubmit(onSubmit)}
         noValidate
         aria-label="Formulario de contacto"
-        className="w-full flex flex-col space-y-5 glass-panel rounded-4xl border border-line p-8 md:p-10"
+        className="flex w-full flex-col space-y-5 rounded-2xl bg-canvas p-6 md:p-10"
       >
-        <div className="text-center pb-2">
-          <h2 className="text-2xl font-bold tracking-tight text-(--fg)">
-            CUÉNTANOS DEL PROYECTO
-          </h2>
-          <p className="text-sm text-(--muted) mt-1">
+        <div>
+          <h2 className="text-3xl md:text-4xl">Cuéntanos del proyecto</h2>
+          <p className="mt-2 text-sub">
             Contáctanos y hablemos de lo que necesitas.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 mt-8 gap-4">
+        <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2">
           <InputField
             label="Nombre"
             fieldId="cf-name"
             required
             icon={FiUser}
-            placeholder="Marcelo Figueroa"
+            placeholder="Tu nombre"
             autoComplete="name"
             error={errors.name?.message}
             {...register("name")}
@@ -254,7 +268,7 @@ export default function ContactForm() {
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <InputField
             label="Empresa (Opcional)"
             fieldId="cf-company"
@@ -276,7 +290,7 @@ export default function ContactForm() {
           />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <SelectField
             label="Servicio de interés"
             fieldId="cf-service"
@@ -324,18 +338,11 @@ export default function ContactForm() {
         />
 
         <div className="mt-auto pt-2 space-y-5">
-          <button
+          <Button
             type="submit"
+            size="lg"
             disabled={isSubmitting}
-            className={
-              "w-full cursor-pointer inline-flex items-center justify-center gap-2 " +
-              "rounded-full h-13 px-7 text-sm font-semibold text-white " +
-              "bg-strategic hover:bg-[#4338ca] " +
-              "shadow-[0_10px_30px_-10px_rgba(79,70,229,0.55)] " +
-              "transition-all duration-200 active:scale-[0.98] " +
-              "disabled:opacity-60 disabled:pointer-events-none " +
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-strategic/50"
-            }
+            className="w-full"
           >
             {isSubmitting ? (
               <>
@@ -345,12 +352,12 @@ export default function ContactForm() {
             ) : (
               <>
                 <FiSend size={16} className="shrink-0" />
-                ENVIAR SOLICITUD
+                Enviar solicitud
               </>
             )}
-          </button>
+          </Button>
 
-          <p className="text-center text-xs text-(--muted) leading-relaxed">
+          <p className="text-center text-sm leading-relaxed">
             Al enviar este formulario aceptas que nos pongamos en contacto
             contigo para responder tu solicitud.
           </p>

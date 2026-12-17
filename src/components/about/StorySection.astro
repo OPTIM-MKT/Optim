@@ -1,29 +1,38 @@
 ---
-import Ramas from "./RamasComponent";
+import type { SiteDictionary } from "@/lib/site";
 
 interface Props {
-  dictionary: import("@/lib/site").SiteDictionary;
+  dictionary: SiteDictionary;
 }
 
 const { dictionary } = Astro.props;
+const { story, positioning } = dictionary.aboutPage;
 ---
 
-<section class="py-20">
-  <div
-    class="section-shell grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] overflow-hidden"
-  >
-    <article class="glass-panel rounded-4xl border border-line p-8 md:p-10">
-      <p class="editorial-label">{dictionary.aboutPage.story.title}</p>
-      <p class="mt-8 text-xl font-semibold leading-tight text-ink md:text-4xl">
-        {dictionary.aboutPage.story.description}
+<section class="dot-grid bg-panel">
+  <div class="section-shell section-pad">
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
+      <h2 class="heading-lg">{story.title}</h2>
+      <p class="text-xl leading-relaxed text-ink md:text-2xl">
+        {story.description}
       </p>
-    </article>
+    </div>
 
-    <!-- Ramas  -->
-    <article
-      class="rounded-4xl border border-line bg-ink p-8 text-canvas md:p-10"
-    >
-      <Ramas title={dictionary.aboutPage.branchesTitle} client:visible />
-    </article>
+    <div class="mt-20 md:mt-28">
+      <h2 class="heading-lg max-w-[14ch]">
+        {positioning.title}{" "}
+        <span class="text-strategic">{positioning.accent}</span>
+      </h2>
+      <dl class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+        {positioning.items.map((item) => (
+          <div class="border-t-2 border-strategic pt-6">
+            <dt class="text-sub">{item.name}</dt>
+            <dd class="mt-3 max-w-[18ch] font-display text-2xl leading-tight font-bold tracking-tight text-ink md:text-3xl">
+              {item.text}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   </div>
 </section>

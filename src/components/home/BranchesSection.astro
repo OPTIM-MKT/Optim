@@ -1,35 +1,28 @@
 ---
-import OptimServices from "./OptimServices.astro";
 import { getCollection } from "astro:content";
+import OptimServices from "./OptimServices.astro";
+import type { Locale, SiteDictionary } from "@/lib/site";
 
 interface Props {
-  dictionary: import("@/lib/site").SiteDictionary;
-  locale: import("@/lib/site").Locale;
+  dictionary: SiteDictionary;
+  locale: Locale;
 }
 
 const { dictionary, locale } = Astro.props;
-const allUnits = await getCollection("optim");
-const units = allUnits.filter((unit) => {
-  if (locale === "en") return unit.id.startsWith("en/");
-  return !unit.id.startsWith("en/");
-});
+const t = dictionary.home.branches;
+const units = (
+  await getCollection("optim", ({ id }) => id.startsWith(`${locale}/`))
+).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<section class="snap-section flex items-center">
-  <div class="section-shell py-20">
-    <div class="max-w-3xl">
-      <p class="editorial-label eyebrow-rule">
-        {dictionary.home.branches.eyebrow}
-      </p>
-      <h2
-        class="mt-6 text-4xl font-semibold text-ink dark:text-white md:text-6xl"
-      >
-        {dictionary.home.branches.title}
-      </h2>
+<section class="bg-canvas">
+  <div class="section-shell section-pad">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <h2 class="heading-lg max-w-[14ch]">{t.title}</h2>
+      <p class="lead max-w-[38ch] text-sub">{t.description}</p>
     </div>
-
-    <section class="mt-10">
+    <div class="mt-12">
       <OptimServices units={units} />
-    </section>
+    </div>
   </div>
 </section>

@@ -1,7 +1,9 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import ThemeToggle from "@/components/shared/ThemeToggle.astro";
-import { switchLocalePath, type Locale } from "@/lib/site";
+import { Button } from "@/components/ui/Button";
+import { getDictionary, switchLocalePath, type Locale } from "@/lib/site";
+import { FiArrowLeft, FiGlobe } from "react-icons/fi";
 
 interface Props {
   locale: Locale;
@@ -10,6 +12,7 @@ interface Props {
 }
 
 const { locale, title, description } = Astro.props;
+const { navigation } = getDictionary(locale);
 const alternateLocale: Locale = locale === "es" ? "en" : "es";
 const alternatePath = switchLocalePath(Astro.url.pathname, alternateLocale);
 ---
@@ -21,50 +24,39 @@ const alternatePath = switchLocalePath(Astro.url.pathname, alternateLocale);
   pageKey="home"
   hideHeader={true}
 >
-  <header
-    class="sticky top-0 z-50 border-b border-line bg-canvas/85 backdrop-blur-xl"
-  >
-    <div class="section-shell py-4!">
-      <div class="flex items-center justify-between gap-6">
-        {/* Back Button */}
-        <button
-          type="button"
-          onclick="history.back()"
-          class="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-ink transition-colors hover:text-strategic cursor-pointer"
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 16 16"
-            fill="none"
-            class="rotate-180"
-          >
-            <path
-              d="M6 3l5 5-5 5"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-          </svg>
-          {locale === "es" ? "Regresar" : "Go back"}
-        </button>
+  <header class="sticky top-0 z-50 border-b border-line bg-canvas">
+    <div class="section-shell flex h-18 items-center justify-between gap-6">
+      <Button variant="simple" data-history-back>
+        <FiArrowLeft slot="icon" />
+        {locale === "es" ? "Regresar" : "Go back"}
+      </Button>
 
-        {/* Right Actions */}
-        <div class="flex items-center gap-3">
-          <ThemeToggle />
-          <a
-            href={alternatePath}
-            class="rounded-full border border-line px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-ink transition-colors duration-300 hover:bg-panel"
-            aria-label={locale === "es"
-              ? "Switch to English"
-              : "Cambiar a español"}
-          >
-            {alternateLocale.toUpperCase()}
-          </a>
-        </div>
+      <div class="flex items-center gap-2.5">
+        <ThemeToggle label={navigation.toggleTheme} />
+        <Button
+          variant="simple"
+          href={alternatePath}
+          aria-label={
+            locale === "es" ? "Switch to English" : "Cambiar a español"
+          }
+        >
+          <FiGlobe slot="icon" />
+          {alternateLocale.toUpperCase()}
+        </Button>
       </div>
     </div>
   </header>
 
   <slot />
 </Layout>
+
+<script>
+  document.addEventListener("click", (event) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest("[data-history-back]")
+    ) {
+      window.history.back();
+    }
+  });
+</script>

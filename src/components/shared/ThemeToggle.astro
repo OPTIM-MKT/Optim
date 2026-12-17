@@ -1,15 +1,20 @@
 ---
-import { Button } from "@/components/ui/Button";
 import { FiMoon, FiSun } from "react-icons/fi";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
 ---
-<Button
-  variant="simple"
+
+<button
+  type="button"
   data-theme-toggle
-  aria-label="Toggle color theme"
+  aria-label={label}
+  title={label}
+  class="grid size-11 cursor-pointer place-items-center rounded-full border border-line text-lg text-ink transition-colors duration-200 hover:border-ink"
 >
-  <span class="shrink-0 text-lg flex items-center justify-center">
-    <FiMoon className="block dark:hidden" />
-    <FiSun className="hidden dark:block" />
-  </span>
-  <span data-theme-label>Dark</span>
-</Button>
+  <FiMoon className="block dark:hidden" aria-hidden="true" />
+  <FiSun className="hidden dark:block" aria-hidden="true" />
+</button>

@@ -1,13 +1,95 @@
 ---
-import TeamGrid, { type TeamMember } from "@/components/about/TeamGrid";
+import { FiMail } from "react-icons/fi";
+import SocialIcon from "@/components/shared/SocialIcon.astro";
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  /** Sin foto se muestran las iniciales sobre un color de la paleta. */
+  image?: string;
+  email?: string;
+  socials?: { label: string; href: string }[];
+}
 
 interface Props {
   members: TeamMember[];
   title: string;
-  eyebrow: string;
+  description: string;
 }
 
-const { members, title, eyebrow } = Astro.props;
+const { members, title, description } = Astro.props;
+
+const tones = [
+  "bg-senal text-white",
+  "bg-hielo text-tinta",
+  "bg-azul text-white",
+  "bg-tinta text-white",
+];
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
 ---
 
-<TeamGrid client:visible members={members} title={title} eyebrow={eyebrow} />
+<section class="bg-canvas">
+  <div class="section-shell section-pad">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <h2 class="heading-lg">{title}</h2>
+      <p class="lead max-w-[38ch] text-sub">{description}</p>
+    </div>
+
+    <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
+      {members.map((member, index) => (
+        <li class:list={[index === 0 && "md:row-span-1 col-span-2"]}>
+          {member.image ? (
+            <img
+              src={member.image}
+              alt=""
+              loading="lazy"
+              class="h-44 w-full rounded-2xl object-cover md:h-64"
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              class:list={[
+                "flex h-44 items-end rounded-2xl border border-line p-5 font-display text-6xl leading-none font-bold tracking-tight md:h-64 md:p-7 md:text-8xl",
+                tones[index % tones.length],
+              ]}
+            >
+              {initials(member.name)}
+            </div>
+          )}
+          <h3 class="mt-5 text-xl md:text-2xl">{member.name}</h3>
+          <p class="mt-1 text-sub">{member.role}</p>
+          {(member.email || member.socials) && (
+            <div class="mt-3 flex flex-wrap gap-x-6">
+              {member.email && (
+                <a
+                  href={`mailto:${member.email}`}
+                  class="flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"
+                >
+                  <FiMail aria-hidden="true" />
+                  {member.email}
+                </a>
+              )}
+              {member.socials?.map((social) => (
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"
+                >
+                  <SocialIcon name={social.label} />
+                  {social.label}
+                </a>
+              ))}
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
