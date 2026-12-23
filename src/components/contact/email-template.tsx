@@ -4,7 +4,8 @@ import type { ContactFormData } from "./contact.schema";
 //  Props
 
 interface EmailTemplateProps extends ContactFormData {
-  serviceLabel: string;
+  serviceLabels: string[];
+  isFullPackage: boolean;
   budgetLabel: string;
   branchLabel?: string;
 }
@@ -146,6 +147,18 @@ const s = {
     fontWeight: 600,
   } as React.CSSProperties,
 
+  // Inline-block chips that wrap well in email clients (no flex/gap).
+  badgeInline: {
+    display: "inline-block",
+    backgroundColor: `${BRAND.primary}18`,
+    color: BRAND.shade,
+    borderRadius: 20,
+    padding: "3px 10px",
+    fontSize: 12,
+    fontWeight: 600,
+    margin: "4px 6px 0 0",
+  } as React.CSSProperties,
+
   divider: {
     border: "none",
     borderTop: `1px solid ${BRAND.border}`,
@@ -226,7 +239,8 @@ export function EmailTemplate({
   email,
   company,
   phone,
-  serviceLabel,
+  serviceLabels,
+  isFullPackage,
   budgetLabel,
   branchLabel,
   message,
@@ -235,7 +249,9 @@ export function EmailTemplate({
   const replyBody = encodeURIComponent(
     `Hola ${name},\n\nGracias por contactarnos...`,
   );
-  const gmailLink = `https://mail.google.com/mail/?view=cm&to=${email}&su=${replySubject}&body=${replyBody}`;
+  const gmailLink = email
+    ? `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(email)}&su=${replySubject}&body=${replyBody}`
+    : undefined;
 
   return (
     <div style={s.wrapper}>
@@ -266,7 +282,7 @@ export function EmailTemplate({
           </div>
           <div style={s.fieldBoxFull}>
             <span style={s.fieldLabel}>Correo electrónico</span>
-            <p style={s.fieldValue}>{email}</p>
+            <p style={s.fieldValue}>{email || "No especificado"}</p>
           </div>
           {company && (
             <div style={{ ...s.fieldBoxFull, marginBottom: 24 }}>
@@ -279,9 +295,23 @@ export function EmailTemplate({
 
           {/* Project Details section */}
           <p style={s.sectionTitle}>Detalles del proyecto</p>
-          <div style={{ ...s.grid, marginBottom: branchLabel ? 12 : 24 }}>
-            <Field label="Servicio de interés" value={serviceLabel} isBadge />
-            <Field label="Presupuesto" value={budgetLabel} isBadge />
+          <div style={s.fieldBoxFull}>
+            <span style={s.fieldLabel}>
+              {isFullPackage
+                ? "Paquete integral (todos los servicios)"
+                : `Servicios de interés (${serviceLabels.length})`}
+            </span>
+            <div>
+              {serviceLabels.map((label) => (
+                <span key={label} style={s.badgeInline}>
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div style={{ ...s.fieldBoxFull, marginBottom: branchLabel ? 12 : 24 }}>
+            <span style={s.fieldLabel}>Presupuesto</span>
+            <span style={s.badge}>{budgetLabel}</span>
           </div>
           
           {branchLabel && (
@@ -303,10 +333,12 @@ export function EmailTemplate({
             </div>
           )}
 
-          {/* CTA reply button */}
-          <a href={gmailLink} style={s.cta}>
-            Responder a {name} →
-          </a>
+          {/* CTA reply button (only when the lead left an email) */}
+          {gmailLink && (
+            <a href={gmailLink} style={s.cta}>
+              Responder a {name} →
+            </a>
+          )}
         </div>
 
         {/* ── Footer ── */}

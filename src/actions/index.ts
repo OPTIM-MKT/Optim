@@ -1,11 +1,18 @@
 import { ActionError, defineAction } from 'astro:actions';
 import { Resend } from 'resend';
-import { contactSchema, getLabelByValue, SERVICE_OPTIONS, BUDGET_OPTIONS, BRANCH_OPTIONS } from "@/components/contact/contact.schema";
+import { contactSchema, getLabelByValue, getLabelsByValues, SERVICE_OPTIONS, BUDGET_OPTIONS, BRANCH_OPTIONS } from "@/components/contact/contact.schema";
 import { EmailTemplate } from "@/components/contact/email-template";
 import { renderToString } from 'react-dom/server';
 import React from 'react';
 
 const resend = new Resend(import.meta.env.RESEND_API_KEY);
+
+/** Short, inbox-friendly summary of the selected services for the subject line. */
+function summarizeServices(labels: string[]): string {
+  if (labels.length === SERVICE_OPTIONS.length) return "Paquete integral";
+  if (labels.length <= 2) return labels.join(" + ");
+  return `${labels.length} servicios`;
+}
 
 export const server = {
   send: defineAction({
@@ -13,7 +20,8 @@ export const server = {
     input: contactSchema,
     handler: async (data) => {
       // ── 1. Build human-readable labels ───────────────────────────────────────
-      const serviceLabel = getLabelByValue(SERVICE_OPTIONS, data.service);
+      const serviceLabels = getLabelsByValues(SERVICE_OPTIONS, data.services);
+      const isFullPackage = serviceLabels.length === SERVICE_OPTIONS.length;
       const budgetLabel = getLabelByValue(BUDGET_OPTIONS, data.budget);
       const branchLabel = data.branch ? getLabelByValue(BRANCH_OPTIONS, data.branch) : undefined;
 
@@ -22,7 +30,8 @@ export const server = {
       const htmlOutput = renderToString(
         React.createElement(EmailTemplate, {
           ...data,
-          serviceLabel,
+          serviceLabels,
+          isFullPackage,
           budgetLabel,
           branchLabel,
         })
@@ -32,8 +41,9 @@ export const server = {
       const { data: resendData, error } = await resend.emails.send({
         from: "Contacto Optim MKT <contacto@send.optimmkt.com>",
         to: ["contacto.negocios@optimmkt.com"],
-        replyTo: data.email,
-        subject: `Nuevo contacto: ${data.name} — ${serviceLabel}`,
+        // Email is optional: only set replyTo when we actually have one.
+        ...(data.email ? { replyTo: data.email } : {}),
+        subject: `Nuevo contacto: ${data.name} — ${summarizeServices(serviceLabels)}`,
         html: htmlOutput,
       });
 

@@ -39,3 +39,18 @@ export interface TextareaFieldProps extends TextareaHTMLAttributes<HTMLTextAreaE
   icon?: IconType;
   error?: string;
 }
+export interface CheckboxGroupFieldProps {
+  legend: string;
+  hint: string;
+  fieldId: string;
+  name: string;
+  required?: boolean;
+  icon?: IconType;
+  error?: string;
+  disabled?: boolean;
+  options: readonly { value: string; label: string }[];
+  value: readonly string[];
+  onChange: (value: string[]) => void;
+  onBlur?: () => void;
+  inputRef?: React.Ref<HTMLInputElement>;
+}

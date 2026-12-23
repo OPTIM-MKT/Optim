@@ -30,10 +30,13 @@ export const contactSchema = z.object({
   email: z.string().email("Correo electrónico inválido").optional().or(z.literal("")),
   company: z.string().optional(),
   phone: z.string().min(1, "El teléfono es obligatorio"),
-  service: z.enum(
-    SERVICE_OPTIONS.map((s) => s.value) as [string, ...string[]],
-    { message: "Selecciona un servicio de interés" }
-  ),
+  services: z
+    .array(
+      z.enum(SERVICE_OPTIONS.map((s) => s.value) as [string, ...string[]]),
+      { message: "Selecciona al menos un servicio" }
+    )
+    .min(1, "Selecciona al menos un servicio")
+    .refine((arr) => new Set(arr).size === arr.length, "Servicios duplicados"),
   budget: z.enum(
     BUDGET_OPTIONS.map((b) => b.value) as [string, ...string[]],
     { message: "Selecciona tu presupuesto estimado" }
@@ -51,4 +54,12 @@ export function getLabelByValue<
 >(options: T, value?: string): string {
   if (!value) return "";
   return options.find((o) => o.value === value)?.label ?? value;
+}
+
+/** Maps a list of values to their labels, preserving the options' order. */
+export function getLabelsByValues<
+  T extends readonly { value: string; label: string }[],
+>(options: T, values: readonly string[] = []): string[] {
+  const selected = new Set(values);
+  return options.filter((o) => selected.has(o.value)).map((o) => o.label);
 }

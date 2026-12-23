@@ -1,7 +1,7 @@
 "use client";
 
 import { actions } from "astro:actions";
-import { useForm, type SubmitHandler } from "react-hook-form";
+import { Controller, useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast, Toaster } from "sonner";
 import {
@@ -15,6 +15,7 @@ import {
   FiGrid,
   FiSend,
   FiLoader,
+  FiCheck,
 } from "react-icons/fi";
 import { Button } from "@/components/ui/Button";
 import {
@@ -25,6 +26,7 @@ import {
   BRANCH_OPTIONS,
 } from "./contact.schema";
 import type {
+  CheckboxGroupFieldProps,
   FieldWrapperProps,
   InputFieldProps,
   SelectFieldProps,
@@ -184,19 +186,145 @@ function TextareaField({
   );
 }
 
+function CheckboxGroupField({
+  legend,
+  hint,
+  fieldId,
+  name,
+  required,
+  icon: Icon,
+  error,
+  options,
+  value,
+  onChange,
+  onBlur,
+  inputRef,
+  disabled,
+}: CheckboxGroupFieldProps) {
+  const selected = new Set(value);
+  const allSelected = options.length > 0 && selected.size === options.length;
+  const hintId = `${fieldId}-hint`;
+  const errorId = `${fieldId}-error`;
+
+  // Keep the options' declared order so the payload is stable.
+  const toggle = (optionValue: string) => {
+    const next = new Set(selected);
+    if (next.has(optionValue)) next.delete(optionValue);
+    else next.add(optionValue);
+    onChange(options.filter((o) => next.has(o.value)).map((o) => o.value));
+  };
+
+  const toggleAll = () => {
+    onChange(allSelected ? [] : options.map((o) => o.value));
+  };
+
+  return (
+    <fieldset
+      className="flex min-w-0 flex-col gap-2.5"
+      aria-describedby={error ? `${hintId} ${errorId}` : hintId}
+      disabled={disabled}
+    >
+      <legend className="mb-1.5 flex items-center gap-2 text-sm font-medium text-ink">
+        {Icon && (
+          <Icon size={14} className="shrink-0 text-sub" aria-hidden="true" />
+        )}
+        {legend}
+        {required && (
+          <span className="text-strategic" aria-hidden="true">
+            *
+          </span>
+        )}
+      </legend>
+
+      <div className="-mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <p id={hintId} className="text-sm text-muted">
+          {hint}
+        </p>
+        <button
+          type="button"
+          onClick={toggleAll}
+          aria-pressed={allSelected}
+          className="cursor-pointer rounded-md text-sm font-medium text-sub underline decoration-1 underline-offset-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-strategic"
+        >
+          {allSelected ? "Quitar selección" : "Seleccionar todo"}
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        {options.map((opt, index) => {
+          const optionId = `${fieldId}-${opt.value}`;
+          const checked = selected.has(opt.value);
+          return (
+            <label
+              key={opt.value}
+              htmlFor={optionId}
+              className={
+                "group relative flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border bg-canvas px-4 py-3 text-base text-ink " +
+                "transition-[border-color,background-color,box-shadow] duration-200 " +
+                "has-focus-visible:border-senal has-focus-visible:ring-3 has-focus-visible:ring-senal/30 " +
+                (checked
+                  ? "border-strategic bg-strategic/8 "
+                  : error
+                    ? "border-red-600 hover:border-ink "
+                    : "border-ink/45 hover:border-ink ")
+              }
+            >
+              <input
+                id={optionId}
+                type="checkbox"
+                name={name}
+                value={opt.value}
+                checked={checked}
+                onChange={() => toggle(opt.value)}
+                onBlur={onBlur}
+                ref={index === 0 ? inputRef : undefined}
+                className="sr-only"
+              />
+              <span
+                aria-hidden="true"
+                className={
+                  "grid size-5 shrink-0 place-items-center rounded-md border transition-colors duration-200 " +
+                  (checked
+                    ? "border-strategic bg-strategic text-on-cta"
+                    : "border-ink/45 bg-transparent text-transparent")
+                }
+              >
+                <FiCheck size={13} strokeWidth={3} />
+              </span>
+              <span className="leading-snug">{opt.label}</span>
+            </label>
+          );
+        })}
+      </div>
+
+      {error && (
+        <p
+          id={errorId}
+          role="alert"
+          className="text-sm font-medium text-red-700 dark:text-red-300"
+        >
+          {error}
+        </p>
+      )}
+    </fieldset>
+  );
+}
+
 export default function ContactForm() {
   const {
     register,
+    control,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     resolver: zodResolver(contactSchema),
+    defaultValues: { services: [] },
   });
 
   const onSubmit: SubmitHandler<ContactFormData> = async (data) => {
     try {
-      const { data: responseData, error } = await actions.send(data);
+      const { error } = await actions.send(data);
 
       if (error) {
         throw new Error(error.message || "Error al enviar el formulario.");
@@ -290,18 +418,29 @@ export default function ContactForm() {
           />
         </div>
 
+        <Controller
+          name="services"
+          control={control}
+          render={({ field }) => (
+            <CheckboxGroupField
+              legend="Explorar un paquete integral"
+              hint="Elige uno o varios servicios."
+              fieldId="cf-services"
+              name={field.name}
+              required
+              icon={FiStar}
+              options={SERVICE_OPTIONS}
+              value={field.value ?? []}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              inputRef={field.ref}
+              disabled={isSubmitting}
+              error={errors.services?.message ?? errors.services?.root?.message}
+            />
+          )}
+        />
+
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-          <SelectField
-            label="Servicio de interés"
-            fieldId="cf-service"
-            required
-            icon={FiStar}
-            placeholder="Selecciona un servicio..."
-            options={SERVICE_OPTIONS}
-            error={errors.service?.message}
-            defaultValue=""
-            {...register("service")}
-          />
           <SelectField
             label="Presupuesto estimado"
             fieldId="cf-budget"
@@ -313,9 +452,6 @@ export default function ContactForm() {
             defaultValue=""
             {...register("budget")}
           />
-        </div>
-
-        <div className="grid grid-cols-1 gap-4">
           <SelectField
             label="Rama de interés (Opcional)"
             fieldId="cf-branch"
