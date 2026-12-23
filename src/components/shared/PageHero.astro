@@ -13,13 +13,14 @@ interface Props {
 }
 
 const { title, accent, description, art = "star", artAlt } = Astro.props;
+const endsWithPunctuation = /[.?!]$/.test(accent.trim());
 ---
 
 <section class="on-ink glow-cover overflow-hidden">
   <div class="section-shell grid items-center gap-10 py-20 md:min-h-[34rem] md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:py-24">
     <div>
       <h1 class="heading-xl max-w-[16ch]">
-        {title} <span class="text-strategic">{accent}</span>.
+        {title} <span class="text-strategic">{accent}</span>{endsWithPunctuation ? "" : "."}
       </h1>
       <p class="lead mt-7 max-w-[52ch] text-ink/85">{description}</p>
     </div>

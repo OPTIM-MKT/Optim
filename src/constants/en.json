@@ -45,16 +45,6 @@
       "slides": [
         {
           "theme": "ink",
-          "art": "star",
-          "label": "Growth Agency + Digital Marketing",
-          "title": "You don't need to hire a marketing department",
-          "accent": "to have one",
-          "description": "Strategy, organization, creativity, expertise and execution, coordinated in one place.",
-          "ctaLabel": "Message us NORTE",
-          "ctaPath": "contact"
-        },
-        {
-          "theme": "ink",
           "art": "orbit",
           "label": "10 specialties",
           "title": "A complete marketing team.",
@@ -62,6 +52,16 @@
           "description": "10 specialties coordinated by a single team.",
           "ctaLabel": "See services",
           "ctaPath": "services"
+        },
+        {
+          "theme": "ink",
+          "art": "star",
+          "label": "Growth Agency + Digital Marketing",
+          "title": "You don't need to hire a marketing department",
+          "accent": "to have one",
+          "description": "Strategy, organization, creativity, expertise and execution, coordinated in one place.",
+          "ctaLabel": "Let's work together",
+          "ctaPath": "contact"
         },
         {
           "theme": "light",
@@ -535,9 +535,9 @@
   },
   "contactPage": {
     "hero": {
-      "title": "Message us NORTE and",
-      "accent": "let's talk about your business",
-      "description": "NORTE opens a conversation: tell us what you sell, what you've tried and where you want to go.",
+      "title": "Ready to optimize",
+      "accent": "your business?",
+      "description": "Tell us what you sell, what you've tried and where you want to go.",
       "norAlt": "Nor, Optim's mascot, waving"
     },
     "details": {

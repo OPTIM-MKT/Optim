@@ -45,16 +45,6 @@
       "slides": [
         {
           "theme": "ink",
-          "art": "star",
-          "label": "Growth Agency + Digital Marketing",
-          "title": "No necesitas contratar un departamento de marketing",
-          "accent": "para tener uno",
-          "description": "Estrategia, organización, creatividad, especialización y ejecución, coordinadas en un solo lugar.",
-          "ctaLabel": "Escríbenos NORTE",
-          "ctaPath": "contact"
-        },
-        {
-          "theme": "ink",
           "art": "orbit",
           "label": "10 especialidades",
           "title": "Un equipo completo de marketing.",
@@ -62,6 +52,16 @@
           "description": "10 especialidades coordinadas por un solo equipo.",
           "ctaLabel": "Ver servicios",
           "ctaPath": "services"
+        },
+        {
+          "theme": "ink",
+          "art": "star",
+          "label": "Growth Agency + Digital Marketing",
+          "title": "No necesitas contratar un departamento de marketing",
+          "accent": "para tener uno",
+          "description": "Estrategia, organización, creatividad, especialización y ejecución, coordinadas en un solo lugar.",
+          "ctaLabel": "Trabajemos juntos",
+          "ctaPath": "contact"
         },
         {
           "theme": "light",
@@ -535,9 +535,9 @@
   },
   "contactPage": {
     "hero": {
-      "title": "Escríbenos NORTE y",
-      "accent": "platicamos de tu negocio",
-      "description": "NORTE abre una conversación: cuéntanos qué vendes, qué has intentado y a dónde quieres llegar.",
+      "title": "¿Listo para optimizar",
+      "accent": "tu negocio?",
+      "description": "Cuéntanos qué vendes, qué has intentado y a dónde quieres llegar.",
       "norAlt": "Nor, la mascota de Optim, saludando"
     },
     "details": {
